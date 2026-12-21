@@ -13,11 +13,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1A2326">
+<meta name="theme-color" content="#0578A6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--lar:#FF8400;--link:#0578A6;--ink:#14181b;--suave:#5f6b70;--linha:#eceff1;--fundo:#ffffff;--card:#f4f6f6;--mar:#1A2326;--agua:#EEF4F5;--areia:#F4EEE8;--tinta:#8A6646}
+:root{--lar:#FFA203;--link:#0578A6;--ink:#14181b;--suave:#5f6b70;--linha:#eceff1;--fundo:#ffffff;--card:#f4f6f6;--mar:#1A2326;--agua:#EEF4F5;--areia:#F4EEE8;--tinta:#8A6646}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--fundo);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -57,7 +57,7 @@ body.home .topo.solido .marca{color:var(--ink)}
 /* topo */
 .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 20px;padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
 .marca{font:600 22px Fraunces,Georgia,serif;text-decoration:none;letter-spacing:-.01em}
-.marca span{color:#FF8400}
+.marca span{color:#0578A6}
 .voltar{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--card);border-radius:99px;height:40px;padding:0 14px 0 10px;font-weight:600;font-size:15px;cursor:pointer}
 .voltar svg,.ic{width:20px;height:20px;flex:none}
 
@@ -296,6 +296,30 @@ body.home .topo.solido{background:rgba(250,249,247,.94)}
 .rd-fim p{margin:0;font-size:13px;line-height:1.4;color:#8D8D8D}
 body.compra .rodape{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
 @media(prefers-reduced-motion:reduce){.rot i,.rot.sai i,.ativo .pt::after{animation:none}}
+
+/* paleta azul + laranja */
+.bt{color:#1A2326!important}
+.bt.off{color:#fff!important}
+body.home .topo:not(.solido) .marca span{color:#FFA203}
+body:not(.home) .topo .marca span,.rd-marca .marca span{color:#0578A6}
+.selo{background:rgba(255,162,3,.85)!important;color:#1A2326!important;border-color:rgba(255,214,140,.7)!important}
+.paradas li i{background:#0578A6!important}
+.dprec b,.total .sn b{color:#0578A6!important}
+.opcao.combo{background:#0578A6!important;border-color:#0578A6!important}
+.opcao.combo .corpo p,.opcao.combo .dprec small,.opcao.combo .dprec span{color:#D3E8F1!important}
+.opcao.combo .dprec s{color:#9CC6D9!important}
+.opcao.combo .dprec b{color:#fff!important}
+.opcao.combo .pe .ver svg,.opcao.combo .pe .ver{color:#FFA203!important}
+.pe .ver svg,.faixa .faq summary::after{color:#0578A6!important}
+.faixa{background:#EAF4F8!important}
+.faixa .faq details{border-color:#CFE3EC!important}
+.rodape{background:#0578A6!important;color:#fff!important;border-top:0}
+.rd-nav h4{color:#9CC6D9}
+.rd-nav a{color:#fff}
+.rd-nav span,.rd-marca p{color:#D3E8F1}
+.rd-marca .marca{color:#fff}
+.rd-marca .marca span{color:#FFA203!important}
+.rd-fim p{color:#9CC6D9}
 </style>
 </head>
 <body>
