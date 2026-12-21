@@ -59,6 +59,13 @@ button{font:inherit;color:inherit}
 .pontos{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .pontos i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s}
 .pontos i.on{width:20px;background:#fff}
+.ilus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-weight:600;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;color:var(--lar);font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 16px;color:var(--suave);font-size:15.5px}
 .cont{padding:22px 20px 0}
 .cont h1{font-size:34px}
 .local{color:var(--suave);margin:6px 0 0;font-size:16px}
@@ -154,6 +161,15 @@ button{font:inherit;color:inherit}
  const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}" ${i?'loading="lazy"':''}>`:'';
  const zap=p=>WHATS?`https://wa.me/${WHATS}?text=${encodeURIComponent(`Olá! Quero reservar o passeio: ${p.nome}.`)}`:'';
 
+
+ const faq=p=>[
+  ['As fotos do site são as que eu vou receber?','Não. As imagens deste site são ilustrativas, para mostrar como é o passeio, e algumas foram feitas com drone. No passeio, as suas fotos são feitas com celular, em todas as paradas.'],
+  ['As fotos estão inclusas no preço?','Sim. As fotos com celular em todas as paradas já estão incluídas.'],
+  ['Quanto tempo dura o passeio?',`Cerca de ${p.duracao}.`],
+  ['O valor é por pessoa?',`Sim. ${p.preco} por pessoa.`],
+  ['Onde é o ponto de encontro?',`${p.encontro}${p.embarque?', com embarque na '+p.embarque:''}. O link do mapa está logo acima.`]
+ ];
+
  function inicio(){
   $('topo').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>`;
   $('tela').innerHTML=`<div class="view">
@@ -174,6 +190,7 @@ button{font:inherit;color:inherit}
   $('volta').onclick=()=>{location.hash='';};
   $('tela').innerHTML=`<div class="view">
    <div class="capa"><div class="trilho" id="trilho">${p.fotos.map((_,i)=>foto(p,i)).join('')}</div>
+    <span class="ilus">Imagens ilustrativas</span>
     ${p.fotos.length>1?`<div class="pontos" id="pontos">${p.fotos.map(()=>'<i></i>').join('')}</div>`:''}</div>
    <div class="cont">
     <h1>${p.nome}</h1>
@@ -186,12 +203,15 @@ button{font:inherit;color:inherit}
 
     <div class="bloco"><h2>Roteiro</h2>
      <ol class="paradas">${p.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
-     <div class="nota">${ic('cam')}<span>Fotos inclusas em todas as paradas, feitas com o celular.</span></div>
+     <div class="nota">${ic('cam')}<span><b>Fotos inclusas</b> em todas as paradas, feitas com celular.</span></div>
     </div>
 
     <div class="bloco"><h2>Ponto de encontro</h2>
      <div class="ponto"><b>${p.encontro}</b>${p.embarque?`<span>Embarque na ${p.embarque}</span>`:''}
       <a href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Abrir no mapa</a></div>
+    </div>
+    <div class="bloco"><h2>Perguntas frequentes</h2>
+     <div class="faq">${faq(p).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     </div>
    </div></div>`;
 
