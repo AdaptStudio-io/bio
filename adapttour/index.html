@@ -58,9 +58,9 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .opcao h2{font-size:26px}
 .pr{text-align:right;line-height:1.1}
 .pr b{font:800 22px Archivo,sans-serif;display:block}
-.pr small{color:var(--suave);font-size:12.5px}
-.corpo p{margin:8px 0 14px;color:var(--suave);font-size:14.5px;line-height:1.4}
-.pe{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--linha);font-size:14px}
+.pr small{color:var(--suave);font-size:15px}
+.corpo p{margin:8px 0 14px;color:var(--suave);font-size:16px;line-height:1.45}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid var(--linha);font-size:16px}
 .pe span{display:inline-flex;align-items:center;gap:6px;color:var(--suave)}
 .pe span svg{width:16px;height:16px;color:var(--lar)}
 .pe .ver{color:var(--lar);font-weight:700}
@@ -73,7 +73,7 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .pontos{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .pontos i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s}
 .pontos i.on{width:20px;background:#fff}
-.ilus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.ilus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 .promo{position:absolute;right:12px;top:12px;background:#E0245E;color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:99px}
 .promo-box{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#FFE9EF;color:#8A1538;display:grid;gap:2px;font-size:15px}
 .faq details{border-bottom:1px solid var(--linha)}
@@ -81,10 +81,50 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;color:var(--lar);font-weight:400;transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{margin:0 0 16px;color:var(--suave);font-size:15.5px}
+.faq p{margin:0 0 16px;color:#4a5257;font-size:16px}
 .cont{padding:22px 20px 0}
 .cont h1{font-size:34px}
-.local{color:var(--suave);margin:6px 0 0;font-size:16px}
+.local{color:var(--suave);margin:6px 0 0;font-size:17px}
+.tag2{top:auto;bottom:12px}
+.pe{justify-content:flex-start}
+.mare-link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#e8f7f8;color:#0b5560;text-decoration:none;margin-top:16px}
+.mare-link>svg{width:26px;height:26px;flex:none}
+.mare-link>svg:last-child{width:18px;height:18px;margin-left:auto}
+.mare-link span{display:grid;font-size:16px}
+.mare-link b{font-size:17px;color:var(--ink)}
+.lista .mare-link{margin-top:0}
+.intro{font-size:17px;color:#4a5257;margin:12px 0 0}
+.mares{display:grid;gap:12px;margin-top:22px}
+.mares a{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--linha);border-radius:18px;text-decoration:none;font-size:16px;color:var(--suave)}
+.mares a>svg{width:26px;height:26px;color:#0a9bab;flex:none}
+.mares a>svg:last-child{width:18px;height:18px;margin-left:auto;color:var(--lar)}
+.mares span{display:grid}.mares b{color:var(--ink);font-size:18px}
+.nota a{color:inherit}
+.reserva{background:var(--card);border-radius:24px;padding:22px 18px;scroll-margin-top:72px}
+.reserva .sub{margin:-6px 0 18px;color:#4a5257;font-size:16px}
+.cmp{display:grid;gap:8px;margin-bottom:18px}
+.cmp>b{font-size:17px}
+.cmp i{font-style:normal;font-weight:400;color:var(--suave)}
+.cmp small,.stp small{color:var(--suave);font-size:15px}
+.cmp input,.cmp select{width:100%;height:54px;border:1px solid #d9dee2;border-radius:14px;background:#fff;padding:0 14px;font:16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);-webkit-appearance:none;appearance:none}
+.cmp select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FF7A00' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center}
+.cmp input:focus,.cmp select:focus{outline:3px solid #ffd2a8;border-color:var(--lar)}
+.stp{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #d9dee2;border-radius:14px;padding:10px 10px 10px 14px}
+.stp span{display:grid;font-size:16px}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);font-size:24px;line-height:1;color:var(--lar);cursor:pointer}
+.ctl output{min-width:28px;text-align:center;font-weight:700;font-size:18px}
+.total{background:#fff;border-radius:16px;padding:16px;margin:4px 0 16px;display:grid;gap:4px}
+.total div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.total div span{font-weight:600;font-size:16px}
+.total div b{font:800 26px Archivo,sans-serif}
+.total .sn{margin-top:10px;padding-top:10px;border-top:1px solid var(--linha)}
+.total .sn b{font-size:20px;color:var(--lar)}
+.total small{color:var(--suave);font-size:15px}
+.barra{transition:transform .25s}.barra.some{transform:translateY(110%)}
+.bt.grande{width:100%;height:58px;font-size:17px;background:#25D366}
+.bt.off{background:#c9ced2;pointer-events:auto}
+.falta{text-align:center;margin:10px 0 0;color:var(--suave);font-size:15px}
 .fatos{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
 .fatos span{display:inline-flex;align-items:center;gap:7px;background:var(--card);border-radius:12px;padding:9px 13px;font-weight:600;font-size:15px}
 .fatos svg{width:18px;height:18px;color:var(--lar)}
@@ -94,11 +134,11 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .paradas::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;border-left:2px dashed #ffc48f}
 .paradas li{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0;font-weight:600;font-size:17px}
 .paradas li i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--lar);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;box-shadow:0 0 0 5px #fff}
-.nota{display:flex;gap:12px;align-items:flex-start;background:#fff4ea;border-radius:16px;padding:14px 16px;margin-top:18px;font-size:15.5px}
+.nota{display:flex;gap:12px;align-items:flex-start;background:#fff4ea;border-radius:16px;padding:14px 16px;margin-top:18px;font-size:16px}
 .nota svg{width:22px;height:22px;color:var(--lar);margin-top:1px}
 .ponto{border:1px solid var(--linha);border-radius:20px;padding:18px}
 .ponto b{display:block;font-size:18px}
-.ponto span{color:var(--suave);font-size:15px}
+.ponto span{color:var(--suave);font-size:16px}
 .ponto a{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;height:48px;border-radius:14px;background:var(--card);text-decoration:none;font-weight:700}
 .preco{display:flex;align-items:baseline;gap:6px}
 .preco b{font:800 30px Archivo,sans-serif}
@@ -108,7 +148,7 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--linha);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
 .barra .w{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .barra .info{flex:1;line-height:1.25}
-.barra .info small{display:block;color:var(--suave);font-size:13px}
+.barra .info small{display:block;color:var(--suave);font-size:15px}
 .barra .info b{font-size:18px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:16px;background:var(--lar);color:#fff;font-weight:700;text-decoration:none;font-size:16px;border:0}
 .bt svg{width:20px;height:20px}
@@ -121,9 +161,9 @@ body.compra .fab{display:none}
 .ctt a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
 .ctt a.z{background:#25D366;color:#fff}
 .ctt svg{width:19px;height:19px}
-.pw{margin:20px 0 0;text-align:center;font-size:13px;color:var(--suave)}
+.pw{margin:20px 0 0;text-align:center;font-size:14px;color:var(--suave)}
 .pw b{color:var(--ink);font-weight:700}
-.legal{margin:4px auto 0;max-width:300px;text-align:center;color:var(--suave);font-size:12px;line-height:1.55;text-wrap:balance}
+.legal{margin:4px auto 0;max-width:300px;text-align:center;color:var(--suave);font-size:13px;line-height:1.55;text-wrap:balance}
 
 .view{animation:entra .28s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -139,6 +179,7 @@ body.compra .fab{display:none}
  <symbol id="i-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
  <symbol id="i-esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+ <symbol id="i-onda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
  <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
 </svg>
 
@@ -152,91 +193,99 @@ body.compra .fab{display:none}
 
 <script>
 {
- // Número de WhatsApp para reservas (só dígitos, com 55 e DDD). Vazio = botão vira "Como chegar".
+ // Número de WhatsApp para reservas (só dígitos, com 55 e DDD).
  const NUM='5581987950719';
  const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
  const WHATS=wa('Oi! Vim pelo site da AdaptTour e quero reservar um passeio.');
  const INSTA='adapttour';
  const EMPRESA='AdaptStudio Produções Audiovisuais LTDA';
  const CNPJ='62.015.686/0001-41';
+ const MARE={
+  'Maragogi':'https://tabuademares.com/br/alagoas/maragogi',
+  'Porto de Galinhas':'https://tabuademares.com/br/pernambuco/porto-de-galinhas'
+ };
 
+ // porCarro: o valor é por buggy, não por pessoa. sinal = valor pago no Pix na reserva.
  const passeios={
   lancha:{
-   nome:'Lancha compartilhada',
-   curto:'Lancha',
-   onde:'Litoral de Maragogi',
-   duracao:'2h30',
-   preco:'R$150',
-   precoNota:'por pessoa',
-   sinal:'R$60',
+   nome:'Lancha compartilhada', curto:'Lancha', onde:'Litoral de Maragogi', duracao:'2h30',
+   preco:150, sinal:60, porCarro:false,
    fotos:['l1','l2','l3','l4','l5','l6'],
    paradas:['Piscinas naturais','Praia de Antunes','Caminho de Moisés'],
-   embarque:'Praia de Barra Grande',
-   encontro:'Rua da Marina',
-   mapa:'https://maps.google.com/?q=-8.984592,-35.190475'
+   embarque:'Praia de Barra Grande', encontro:'Rua da Marina',
+   mapa:'https://maps.google.com/?q=-8.984592,-35.190475', mare:true
   },
   buggy:{
-   nome:'Passeio de buggy',
-   curto:'Buggy',
-   onde:'Litoral de Maragogi',
-   duracao:'2h30',
-   preco:'R$380',
-   precoNota:'por buggy',
-   sinal:'R$180',
+   nome:'Passeio de buggy', curto:'Buggy', onde:'Litoral de Maragogi', duracao:'2h30',
+   preco:380, sinal:180, porCarro:true,
    fotos:['b1','b2','b7','b4','b5','b3','b6'],
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
-   embarque:'',
-   encontro:'Zé do Chopp',
+   embarque:'', encontro:'Zé do Chopp',
    mapa:'https://maps.google.com/?q=-8.988880,-35.200573'
   }
  };
  const ordem=['lancha','buggy'];
 
- // Promoções pontuais: preencha para ativar. Some sozinha depois de "ate".
- // Ex.: lancha:{preco:'R$120',sinal:'R$30',condicao:'Saída das 14h de hoje',ate:'2026-12-22T23:59'}
+ // Promoções pontuais, sempre presas a uma condição real. Somem sozinhas depois de "ate".
+ // Ex.: lancha:{preco:120,sinal:30,condicao:'Saída das 14h',ate:'2026-12-22T23:59'}
  const promos={};
  const promo=k=>{const q=promos[k];return q&&new Date()<new Date(q.ate)?q:null};
  const valor=k=>{const p=passeios[k],q=promo(k);return{preco:q?q.preco:p.preco,sinal:q?q.sinal:p.sinal,q}};
 
  const $=id=>document.getElementById(id);
  const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+ const rs=n=>'R$'+n.toLocaleString('pt-BR');
+ const nota=p=>p.porCarro?'por buggy':'por pessoa';
  const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}" ${i?'loading="lazy"':''}>`:'';
- const zap=p=>wa(`Oi! Vim pelo site da AdaptTour e quero reservar o passeio de ${p.curto.toLowerCase()}.`);
+ const topo=(volta)=>{$('topo').innerHTML=(volta?`<button class="voltar" id="volta">${ic('esq')}Passeios</button>`:'')+`<a class="marca" href="#">Adapt<span>Tour</span></a>`;if(volta)$('volta').onclick=()=>{location.hash=''}};
 
-
- const faq=k=>{const p={...passeios[k],...valor(k)};return [
+ const faq=k=>{const p=passeios[k],v=valor(k);return [
   ['As fotos do site são as que eu vou receber?','Não. As imagens deste site são ilustrativas, para mostrar como é o passeio, e algumas foram feitas com drone. No passeio, as suas fotos são feitas com celular, em todas as paradas.'],
   ['As fotos estão inclusas no preço?','Sim. As fotos com celular em todas as paradas já estão incluídas.'],
   ['Quanto tempo dura o passeio?',`Cerca de ${p.duracao}.`],
-  [p.precoNota==='por buggy'?'O valor é por pessoa ou por buggy?':'O valor é por pessoa?',p.precoNota==='por buggy'?`O valor é por buggy: ${p.preco} o carro.`:`Sim. ${p.preco} por pessoa.`],
-  ['Como funciona o pagamento?',`Só no Pix. Você paga ${p.sinal} de sinal para garantir a reserva e o restante no fim do passeio, direto com o condutor.`],
+  p.porCarro?['O valor é por pessoa ou por buggy?',`Por buggy: ${rs(v.preco)} o carro.`]:['O valor é por pessoa?',`Sim. ${rs(v.preco)} por pessoa.`],
+  ['Como funciona o pagamento?',`Só no Pix. Você paga ${rs(v.sinal)} de sinal ${nota(p)} para garantir a reserva e o restante no fim do passeio, direto com o condutor.`],
   ['Posso cancelar?','Sim. Cancelando até 24 horas antes do passeio, devolvemos o sinal.'],
   ['E se chover?','A gente reagenda sem custo. Se não der para reagendar, por exemplo porque você volta para casa no dia seguinte, devolvemos o sinal.'],
   ['Onde é o ponto de encontro?',`${p.encontro}${p.embarque?', com embarque na '+p.embarque:''}. O link do mapa está logo acima.`]
  ]};
 
  function inicio(){
-  $('topo').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>`;
+  topo(false);
   $('tela').innerHTML=`<div class="view">
-   <div class="ola"><h1>Escolha seu passeio</h1><p>Lancha e buggy no litoral de Maragogi</p></div>
-   <div class="lista">${ordem.map(k=>{const p=passeios[k];return `
+   <div class="ola"><h1>Lancha e buggy em Maragogi</h1><p>Fotos inclusas em todas as paradas. <b>Reserve em 1 minuto</b> pelo WhatsApp.</p></div>
+   <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
-     <div class="ft">${foto(p)}${promo(k)?`<span class="promo">Promoção · ${promo(k).condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span></div>
+     <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
      <div class="corpo">
-      <div class="lin"><h2>${p.curto}</h2>${p.preco?`<div class="pr"><b>${valor(k).preco}</b><small>${p.precoNota}</small></div>`:''}</div>
+      <div class="lin"><h2>${p.curto}</h2><div class="pr"><b>${rs(v.preco)}</b><small>${nota(p)}</small></div></div>
       <p>${p.paradas.join(' · ')}</p>
-      <div class="pe"><span>${ic('cam')}Fotos inclusas</span><span class="ver">Ver passeio ${ic('dir')}</span></div>
+      <div class="pe"><span class="ver">Ver passeio e reservar ${ic('dir')}</span></div>
      </div>
     </a>`}).join('')}
-   </div>
+    <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja a maré antes de escolher o dia</span>${ic('dir')}</a>
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
  }
 
+ function mare(){
+  topo(true);
+  $('tela').innerHTML=`<div class="view"><div class="cont">
+   <h1>Tábua de maré</h1>
+   <p class="intro">As piscinas naturais aparecem na maré baixa. Veja a maré do dia antes de escolher a data do passeio.</p>
+   <div class="mares">${Object.entries(MARE).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${ic('onda')}<span><b>${n}</b>Abrir tábua de maré</span>${ic('dir')}</a>`).join('')}</div>
+   <div class="nota">${ic('zap')}<span>Ficou na dúvida? <a href="${WHATS}" target="_blank" rel="noopener"><b>Chame no WhatsApp</b></a> e a gente ajuda a escolher o melhor dia.</span></div>
+  </div></div>`;
+  $('barra').hidden=true;document.body.classList.remove('compra');
+ }
+
+ const hoje=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+ const step=(id,rot,min,val,dica='')=>`<div class="stp"><span><b>${rot}</b>${dica?`<small>${dica}</small>`:''}</span>
+   <div class="ctl"><button type="button" data-s="${id}" data-d="-1" aria-label="Menos ${rot}">−</button><output id="${id}" data-min="${min}">${val}</output><button type="button" data-s="${id}" data-d="1" aria-label="Mais ${rot}">+</button></div></div>`;
+
  function passeio(k){
   const p=passeios[k],v=valor(k);
-  $('topo').innerHTML=`<button class="voltar" id="volta">${ic('esq')}Passeios</button><a class="marca" href="#">Adapt<span>Tour</span></a>`;
-  $('volta').onclick=()=>{location.hash='';};
+  topo(true);
   $('tela').innerHTML=`<div class="view">
    <div class="capa"><div class="trilho" id="trilho">${p.fotos.map((_,i)=>foto(p,i)).join('')}</div>
     <span class="ilus">Imagens ilustrativas</span>
@@ -244,7 +293,7 @@ body.compra .fab{display:none}
    <div class="cont">
     <h1>${p.nome}</h1>
     <p class="local">${p.onde}</p>
-    ${v.q?`<div class="promo-box"><b>Promoção · ${v.q.condicao}</b><span>${v.q.preco} ${p.precoNota}. Válida até ${new Date(v.q.ate).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</span></div>`:''}
+    ${v.q?`<div class="promo-box"><b>Promoção · ${v.q.condicao}</b><span>${rs(v.q.preco)} ${nota(p)}. Válida até ${new Date(v.q.ate).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</span></div>`:''}
     <div class="fatos">
      <span>${ic('rel')}${p.duracao}</span>
      <span>${ic('pin')}${p.paradas.length} paradas</span>
@@ -254,23 +303,79 @@ body.compra .fab{display:none}
     <div class="bloco"><h2>Roteiro</h2>
      <ol class="paradas">${p.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
      <div class="nota">${ic('cam')}<span><b>Fotos inclusas</b> em todas as paradas, feitas com celular.</span></div>
+     ${p.mare?`<a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>As piscinas aparecem na maré baixa</span>${ic('dir')}</a>`:''}
     </div>
 
     <div class="bloco"><h2>Ponto de encontro</h2>
      <div class="ponto"><b>${p.encontro}</b>${p.embarque?`<span>Embarque na ${p.embarque}</span>`:''}
       <a href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Abrir no mapa</a></div>
     </div>
+
+    <form class="bloco reserva" id="reserva" onsubmit="return false">
+     <h2>Reserve em 1 minuto</h2>
+     <p class="sub">Preencha e a gente confirma tudo no WhatsApp.</p>
+     <label class="cmp"><b>1. Data do passeio</b><input type="date" id="f-data" min="${hoje()}" required></label>
+     <label class="cmp"><b>2. Horário de preferência</b>
+      <select id="f-hora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option></select>
+      <small>O horário exato a gente confirma com você.</small></label>
+     <div class="cmp"><b>3. Quem vai</b>
+      ${step('f-ad','Adultos',1,2)}
+      ${step('f-cr','Crianças',0,0,'Valor confirmado no WhatsApp')}
+      ${p.porCarro?step('f-car','Buggies',1,1,`${rs(v.preco)} por buggy`):''}
+     </div>
+     <label class="cmp"><b>4. Onde você está hospedado</b><input type="text" id="f-onde" placeholder="Ex.: Pousada, hotel ou bairro" autocomplete="off"></label>
+     <label class="cmp"><b>5. Seu telefone <i>(opcional)</i></b><input type="tel" id="f-tel" placeholder="(81) 99999-9999" inputmode="tel" autocomplete="tel"></label>
+     <div class="total" id="f-total"></div>
+     <a class="bt grande" id="f-ir" target="_blank" rel="noopener">${ic('zap')}Reservar pelo WhatsApp</a>
+     <p class="falta" id="f-falta">Escolha a data para continuar.</p>
+    </form>
+
     <div class="bloco"><h2>Perguntas frequentes</h2>
      <div class="faq">${faq(k).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     </div>
    </div></div>`;
 
-  const link=zap(p);
   $('barra').innerHTML=`<div class="w">
-    <div class="info">${p.preco?`<b>${v.preco}</b> <small style="display:inline">${p.precoNota}</small><small>Sinal ${v.sinal} no Pix</small>`:`<small>Duração</small><b>${p.duracao}</b>`}</div>
-    ${link?`<a class="bt" href="${link}" target="_blank" rel="noopener">${ic('zap')}Reservar</a>`:`<a class="bt" href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Como chegar</a>`}
+    <div class="info"><b>${rs(v.preco)}</b> <small style="display:inline">${nota(p)}</small><small>Sinal ${rs(v.sinal)} no Pix</small></div>
+    <button class="bt" id="ir-reserva" type="button">${ic('zap')}Reservar</button>
    </div>`;
   $('barra').hidden=false;document.body.classList.add('compra');
+  $('ir-reserva').onclick=()=>{$('reserva').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{if(!$('f-data').value)$('f-data').focus({preventScroll:true})},500)};
+
+  const n=id=>$(id)?+$(id).value:0;
+  const atualiza=()=>{
+   const ad=n('f-ad'),cr=n('f-cr'),car=p.porCarro?n('f-car'):0;
+   const qtd=p.porCarro?car:ad,total=qtd*v.preco,sinal=qtd*v.sinal;
+   const data=$('f-data').value;
+   $('f-total').innerHTML=`<div><span>Total</span><b>${rs(total)}</b></div>
+    <small>${p.porCarro?`${car} buggy${car>1?'s':''} × ${rs(v.preco)}`:`${ad} adulto${ad>1?'s':''} × ${rs(v.preco)}`}${!p.porCarro&&cr?' · crianças a confirmar':''}</small>
+    <div class="sn"><span>Sinal no Pix para reservar</span><b>${rs(sinal)}</b></div>
+    <small>O restante você paga no fim do passeio.</small>`;
+   const ok=!!data;
+   $('f-ir').classList.toggle('off',!ok);$('f-falta').hidden=ok;
+   if(!ok){$('f-ir').removeAttribute('href');return}
+   const dt=new Date(data+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+   const pes=`${ad} adulto${ad>1?'s':''}`+(cr?` e ${cr} criança${cr>1?'s':''}`:'');
+   const onde=$('f-onde').value.trim(),tel=$('f-tel').value.trim();
+   const linhas=[
+    'Oi! Vim pelo site da AdaptTour e quero reservar:','',
+    `*Passeio:* ${p.nome}${v.q?` (promoção: ${v.q.condicao})`:''}`,
+    `*Data:* ${dt}`,
+    `*Horário:* ${$('f-hora').value}`,
+    `*Pessoas:* ${pes}`,
+    p.porCarro?`*Buggies:* ${car}`:'',
+    onde?`*Hospedagem:* ${onde}`:'',
+    tel?`*Telefone:* ${tel}`:'',
+    `*Total:* ${rs(total)}${!p.porCarro&&cr?' (crianças a confirmar)':''}`,
+    `*Sinal no Pix:* ${rs(sinal)}`
+   ].filter((l,i)=>l!==''||i===1);
+   $('f-ir').href=wa(linhas.join('\n'));
+  };
+  $('reserva').addEventListener('input',atualiza);
+  $('reserva').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=$(b.dataset.s);o.value=Math.max(+o.dataset.min,+o.value+ +b.dataset.d);atualiza()});
+  $('f-ir').addEventListener('click',e=>{if($('f-ir').classList.contains('off')){e.preventDefault();$('f-data').focus()}});
+  atualiza();
+  if('IntersectionObserver' in window){const ob=new IntersectionObserver(([e])=>$('barra').classList.toggle('some',e.isIntersecting),{threshold:.15});ob.observe($('reserva'))}
 
   const t=$('trilho'),pts=$('pontos');
   if(pts){const ps=[...pts.children];const m=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);ps.forEach((e,j)=>e.classList.toggle('on',j===i))};t.addEventListener('scroll',m,{passive:true});m();}
@@ -278,18 +383,19 @@ body.compra .fab{display:none}
 
  function rota(){
   const k=location.hash.slice(1);
-  passeios[k]?passeio(k):inicio();
+  k==='mare'?mare():passeios[k]?passeio(k):inicio();
   scrollTo(0,0);
  }
 
  $('rodape').innerHTML=`
   <div class="ctt">
    <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a>
+   <a href="#mare">${ic('onda')}Tábua de maré</a>
   </div>
   <p class="pw">Powered by <b>AdaptStudio</b></p>
   <p class="legal">${EMPRESA} · CNPJ ${CNPJ}</p>`;
 
- $('fab').href=WHATS;if(!WHATS)$('fab').hidden=true;
+ $('fab').href=WHATS;
  addEventListener('hashchange',rota);
  rota();
 }
