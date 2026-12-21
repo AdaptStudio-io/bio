@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--lar:#32729E;--ink:#14181b;--suave:#5f6b70;--linha:#eceff1;--fundo:#ffffff;--card:#f4f6f6;--mar:#242D32;--agua:#EEF4F5;--areia:#F4EEE8;--tinta:#8A6646}
+:root{--lar:#FF8400;--ink:#14181b;--suave:#5f6b70;--linha:#eceff1;--fundo:#ffffff;--card:#f4f6f6;--mar:#242D32;--agua:#EEF4F5;--areia:#F4EEE8;--tinta:#8A6646}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--fundo);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -57,7 +57,7 @@ body.home .topo.solido .marca{color:var(--ink)}
 /* topo */
 .topo{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px;padding:0 20px;padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
 .marca{font:800 21px Archivo,sans-serif;text-decoration:none;letter-spacing:-.02em}
-.marca span{color:#4A9CB4}
+.marca span{color:#FF8400}
 .voltar{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--card);border-radius:99px;height:40px;padding:0 14px 0 10px;font-weight:600;font-size:15px;cursor:pointer}
 .voltar svg,.ic{width:20px;height:20px;flex:none}
 
@@ -133,8 +133,8 @@ body.home .topo.solido .marca{color:var(--ink)}
 .cmp i{font-style:normal;font-weight:400;color:var(--suave)}
 .cmp small,.stp small{color:var(--suave);font-size:15px}
 .cmp input,.cmp select{width:100%;height:54px;border:1px solid #d9dee2;border-radius:14px;background:#fff;padding:0 14px;font:16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);-webkit-appearance:none;appearance:none}
-.cmp select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2332729E' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center}
-.cmp input:focus,.cmp select:focus{outline:3px solid #b9d3e4;border-color:var(--lar)}
+.cmp select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23FF8400' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center}
+.cmp input:focus,.cmp select:focus{outline:3px solid #ffd2a8;border-color:var(--lar)}
 .stp{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #d9dee2;border-radius:14px;padding:10px 10px 10px 14px}
 .stp span{display:grid;font-size:16px}
 .ctl{display:flex;align-items:center;gap:6px}
@@ -148,7 +148,7 @@ body.home .topo.solido .marca{color:var(--ink)}
 .total .sn b{font-size:20px;color:var(--lar)}
 .total small{color:var(--suave);font-size:15px}
 .barra{transition:transform .25s}.barra.some{transform:translateY(110%)}
-.selo{position:absolute;right:12px;top:12px;background:#B18965;color:#fff;font-weight:800;font-size:15px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(50,114,158,.35)}
+.selo{position:absolute;right:12px;top:12px;background:#FF8400;color:#fff;font-weight:800;font-size:15px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(255,132,0,.35)}
 .combo .corpo p{margin:6px 0 8px}
 .dprec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
 .dprec small{color:var(--suave);font-size:15px;width:100%}
@@ -242,23 +242,23 @@ body.compra .fab{display:none}
 .opcao.combo .dprec s{color:#9AA6AB}
 .opcao.combo .dprec b{color:#fff}
 .opcao.combo .pe{border-color:rgba(255,255,255,.14)}
-.opcao.combo .pe .ver{color:#E2C4A6}
+.opcao.combo .pe .ver{color:#FF9A2E}
 .mare-link{background:#4A9CB4;color:#E9F4F7}
 .mare-link b{color:#fff}
 .faixa{background:#32729E;color:#fff}
 .faixa h2{color:#fff}
 .faixa .faq details{border-color:rgba(255,255,255,.2)}
 .faixa .faq summary{color:#fff}
-.faixa .faq summary::after{color:#E2C4A6}
+.faixa .faq summary::after{color:#FFB25C}
 .faixa .faq p{color:#E0EAEB}
 .faixa .faq p b{color:#fff}
 .reserva{background:#B18965;color:#1f2629}
 .reserva .sub,.reserva .cmp small,.reserva .cmp i{color:#2f2a26}
 .reserva h2{color:#1f2629}
-.reserva .total .sn b{color:#32729E}
+.reserva .total .sn b{color:#E07400}
 .reserva .falta{color:#2f2a26}
 .reserva .bt.off{background:rgba(255,255,255,.45);color:#5a4a3c}
-.opcao.combo .pe .ver svg{color:#E2C4A6}
+.opcao.combo .pe .ver svg{color:#FF9A2E}
 </style>
 </head>
 <body>
