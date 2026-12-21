@@ -122,7 +122,9 @@ body.compra .fab{display:none}
 .ctt a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
 .ctt a.z{background:#25D366;color:#fff}
 .ctt svg{width:19px;height:19px}
-.legal{margin:18px auto 0;max-width:300px;text-align:center;color:var(--suave);font-size:12px;line-height:1.55;text-wrap:balance}
+.pw{margin:20px 0 0;text-align:center;font-size:13px;color:var(--suave)}
+.pw b{color:var(--ink);font-weight:700}
+.legal{margin:4px auto 0;max-width:300px;text-align:center;color:var(--suave);font-size:12px;line-height:1.55;text-wrap:balance}
 
 .view{animation:entra .28s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -286,7 +288,8 @@ body.compra .fab{display:none}
   <div class="ctt">
    <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a>
   </div>
-  <p class="legal">AdaptTour é uma marca da<br>${EMPRESA}<br>CNPJ ${CNPJ}</p>`;
+  <p class="pw">Powered by <b>AdaptStudio</b></p>
+  <p class="legal">${EMPRESA} · CNPJ ${CNPJ}</p>`;
 
  $('fab').href=WHATS;if(!WHATS)$('fab').hidden=true;
  addEventListener('hashchange',rota);
