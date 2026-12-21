@@ -112,11 +112,14 @@ button{font:inherit;color:inherit}
 .barra .info b{font-size:18px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:16px;background:var(--lar);color:#fff;font-weight:700;text-decoration:none;font-size:16px;border:0}
 .bt svg{width:20px;height:20px}
-.rodape{margin:36px 20px 0;padding:26px 0 10px;border-top:1px solid var(--linha);text-align:center;color:var(--suave);font-size:13px;line-height:1.5}
-.rodape .marca{font-size:22px;display:inline-block;margin-bottom:14px}
-.redes{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
-.redes a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
-.redes svg{width:18px;height:18px}
+.rodape{margin:40px 20px 0;padding:28px 0 8px;border-top:1px solid var(--linha);font-size:14px}
+.rtop .marca{font-size:24px}
+.slogan{margin:6px 0 0;color:var(--suave);font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:24px 0}
+.cols b{display:block;font-size:13px;color:var(--suave);font-weight:600;margin-bottom:8px}
+.cols a{display:flex;align-items:center;gap:7px;min-height:36px;text-decoration:none;font-weight:600;color:var(--ink)}
+.cols a svg{width:17px;height:17px;color:var(--lar)}
+.legal{padding-top:16px;border-top:1px solid var(--linha);color:var(--suave);font-size:12.5px;line-height:1.5}
 
 .view{animation:entra .28s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -275,12 +278,16 @@ button{font:inherit;color:inherit}
   scrollTo(0,0);
  }
 
- $('rodape').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>
-  <div class="redes">
-   <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a>
-   ${WHATS?`<a href="${WHATS}" target="_blank" rel="noopener">${ic('zap')}WhatsApp</a>`:''}
+ $('rodape').innerHTML=`
+  <div class="rtop">
+   <a class="marca" href="#">Adapt<span>Tour</span></a>
+   <p class="slogan">Passeios para viver o melhor do litoral de Maragogi.</p>
   </div>
-  <div>AdaptTour é uma marca da ${EMPRESA}${CNPJ?`<br>CNPJ ${CNPJ}`:''}</div>`;
+  <div class="cols">
+   <div><b>Passeios</b>${ordem.map(k=>`<a href="#${k}">${passeios[k].nome}</a>`).join('')}</div>
+   <div><b>Contato</b>${WHATS?`<a href="${WHATS}" target="_blank" rel="noopener">${ic('zap')}WhatsApp</a>`:''}<a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a></div>
+  </div>
+  <div class="legal">© ${new Date().getFullYear()} AdaptTour. Uma marca da ${EMPRESA}${CNPJ?`<br>CNPJ ${CNPJ}`:''}</div>`;
 
  addEventListener('hashchange',rota);
  rota();
