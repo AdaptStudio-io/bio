@@ -333,7 +333,7 @@ body.compra .fab{display:none}
  function inicio(){
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
-   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Lancha e buggy<br>em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div><div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
+   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Passeios em<br>Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div><div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
