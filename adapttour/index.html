@@ -28,19 +28,19 @@ button{font:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
 .app main{flex:1}
 body.compra .rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-.capa-home{position:relative;height:min(76svh,620px);margin:-60px 0 0;overflow:hidden;border-radius:0 0 30px 30px;background:#0d3b45}
+.capa-home{position:relative;height:clamp(330px,46svh,430px);margin:-60px 0 0;overflow:hidden;border-radius:0 0 30px 30px;background:#0d3b45}
 .capa-home img{width:100%;height:100%;object-fit:cover}
 .capa-home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,38,.45) 0,rgba(4,30,38,0) 22%,rgba(4,30,38,0) 45%,rgba(4,30,38,.78) 100%)}
-.capa-home .ctx{position:absolute;left:22px;right:22px;bottom:30px;z-index:1;color:#fff}
+.capa-home .ctx{position:absolute;left:20px;right:20px;bottom:24px;z-index:1;color:#fff}
 .capa-home h1{font-size:clamp(38px,11vw,50px);line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.capa-home p{margin:12px 0 20px;font-size:18px;font-weight:600;opacity:.95}
+.capa-home p{margin:10px 0 0;font-size:18px;font-weight:600;opacity:.95}
 .bt-capa{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
 .bt-capa svg{width:18px;height:18px;color:var(--lar)}
 body.home .topo{background:transparent;backdrop-filter:none;transition:background .25s}
 body.home .topo .marca{color:#fff;transition:color .25s}
 body.home .topo.solido{background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
 body.home .topo.solido .marca{color:var(--ink)}
-.lista{padding-top:24px}
+.lista{padding-top:20px}
 .foc:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--lar);outline-offset:3px}
 
 /* topo */
@@ -81,7 +81,7 @@ body.home .topo.solido .marca{color:var(--ink)}
 .pe .ver{color:var(--lar);font-weight:700}
 .pe .ver svg{width:16px;height:16px}
 /* passeio */
-.capa{position:relative;margin:0 20px;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:#0d3b45}
+.capa{position:relative;margin:0 20px;border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:#0d3b45}
 .capa .trilho{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .capa .trilho::-webkit-scrollbar{display:none}
 .capa img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
@@ -320,8 +320,7 @@ body.compra .fab{display:none}
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
    <section class="capa-home"><img src="f/l6.jpg" alt="Lancha nas piscinas naturais de Maragogi" style="object-position:50% 60%">
-    <div class="ctx"><h1>Lancha e buggy em Maragogi</h1><p>Piscinas naturais, praias e fotos inclusas.</p>
-     <a class="bt-capa" href="#" id="ver-passeios">Ver passeios ${ic('dir')}</a></div></section>
+    <div class="ctx"><h1>Lancha e buggy em Maragogi</h1><p>Piscinas naturais, praias e fotos inclusas.</p></div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
@@ -344,7 +343,6 @@ body.compra .fab{display:none}
     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja o melhor dia para as piscinas</span>${ic('dir')}</a>
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
-  $('ver-passeios').onclick=e=>{e.preventDefault();document.querySelector('.lista').scrollIntoView({behavior:'smooth'})};
  }
  addEventListener('scroll',()=>$('topo').classList.toggle('solido',scrollY>40),{passive:true});
 
