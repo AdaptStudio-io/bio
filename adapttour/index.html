@@ -269,6 +269,33 @@ body.home .topo.solido{background:rgba(250,249,247,.94)}
 .cmp input,.cmp select,.stp{border-color:#E4E0DA}
 .reserva .bt.off{background:#D9D6D1;color:#fff}
 .paradas li i{background:#1A2326}
+
+/* rotator, selo de atendimento, vidro, rodapé simples */
+.rot{display:inline-block;white-space:nowrap;color:#fff}
+.rot i{font-style:normal;display:inline-block;animation:entra .45s ease-out both}
+.rot.sai i{animation:sai .35s ease-in both}
+@keyframes entra{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes sai{to{opacity:0;filter:blur(8px)}}
+.ativo{position:absolute;left:20px;bottom:34px;z-index:2;display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 12px;border-radius:99px;font-size:15px;font-weight:600;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.ativo .pt{position:relative;width:9px;height:9px;border-radius:50%;background:#31EE33;flex:none}
+.ativo .pt::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulso 1.3s ease-out .4s infinite}
+.ativo.fora .pt{background:#FFBB00}
+@keyframes pulso{0%{opacity:0;transform:scale(1)}2%{opacity:.75}62%{opacity:0;transform:scale(2.3)}100%{opacity:0;transform:scale(1)}}
+.tag,.ilus{background:rgba(255,255,255,.18)!important;color:#fff!important;border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);text-shadow:0 1px 6px rgba(0,0,0,.2)}
+.tag svg{color:#fff!important}
+.selo{background:rgba(255,132,0,.78)!important;border:1px solid rgba(255,190,120,.6);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:none!important}
+.rodape{background:#fff!important;color:#1A2326!important;border-top:1px solid #ECE8E2;padding:56px 20px calc(48px + env(safe-area-inset-bottom))!important;display:grid;gap:36px}
+.rodape::before{display:none!important}
+.rd-nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rd-nav h4{margin:0 0 12px;font:500 14px "Plus Jakarta Sans",sans-serif;color:#9A9A9A;letter-spacing:.02em}
+.rd-nav a,.rd-nav span{display:block;padding:6px 0;font-size:16px;color:#1A2326;text-decoration:none}
+.rd-nav span{color:#5F6B70}
+.rd-marca .marca{color:#1A2326}
+.rd-marca p{margin:6px 0 0;color:#5F6B70;font-size:15px}
+.rd-fim{display:grid;gap:4px}
+.rd-fim p{margin:0;font-size:13px;line-height:1.4;color:#8D8D8D}
+body.compra .rodape{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+@media(prefers-reduced-motion:reduce){.rot i,.rot.sai i,.ativo .pt::after{animation:none}}
 </style>
 </head>
 <body>
@@ -297,6 +324,10 @@ body.home .topo.solido{background:rgba(250,249,247,.94)}
 {
  // Número de WhatsApp para reservas (só dígitos, com 55 e DDD).
  const NUM='5581987950719';
+ const palavra=f=>f[0]==='l'?'lancha':'buggy';
+ const letras=w=>[...w].map((c,i)=>`<i style="animation-delay:${(i*.06).toFixed(2)}s">${c}</i>`).join('');
+ const aberto=()=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'America/Recife'}).format(new Date());return h>=9&&h<19};
+ const selo24=()=>`<span class="ativo${aberto()?'':' fora'}"><b class="pt"></b>${aberto()?'Atendendo agora · 9h às 19h':'Atendimento das 9h às 19h'}</span>`;
  const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
  const WHATS=wa('Oi! Vim pelo site da AdaptTour e quero reservar um passeio.');
  const INSTA='adapttour';
@@ -368,7 +399,7 @@ body.home .topo.solido{background:rgba(250,249,247,.94)}
  function inicio(){
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
-   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Passeios em<br>Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div><div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
+   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Passeios de <span class="rot" id="rot" aria-live="polite">${letras(palavra(CAPA[0][0]))}</span><br>em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div>${selo24()}<div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
@@ -392,7 +423,7 @@ body.home .topo.solido{background:rgba(250,249,247,.94)}
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
   clearInterval(capaTimer);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;capaTimer=setInterval(()=>{const im=document.querySelectorAll('.capa-home img'),br=document.querySelectorAll('.barras i');if(!im.length)return clearInterval(capaTimer);im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');br.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('feito',j<i)});void br[i].offsetWidth;br[i].classList.add('on')},4500)}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;capaTimer=setInterval(()=>{const im=document.querySelectorAll('.capa-home img'),br=document.querySelectorAll('.barras i');if(!im.length)return clearInterval(capaTimer);im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');const r=$('rot'),w=palavra(CAPA[i][0]);if(r&&r.dataset.w!==w){r.dataset.w=w;r.classList.add('sai');setTimeout(()=>{r.innerHTML=letras(w);r.classList.remove('sai')},350)}br.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('feito',j<i)});void br[i].offsetWidth;br[i].classList.add('on')},4500)}
  }
  addEventListener('scroll',()=>{$('topo').classList.toggle('solido',scrollY>40);document.body.classList.toggle('passou',scrollY>innerHeight*.5)},{passive:true});
 
@@ -606,11 +637,12 @@ body.home .topo.solido{background:rgba(250,249,247,.94)}
  }
 
  $('rodape').innerHTML=`
-  <div class="ctt">
-   <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a>
+  <div class="rd-nav">
+   <div><h4>Passeios</h4><a href="#lancha">Lancha</a><a href="#buggy">Buggy</a><a href="#combo">Combo</a><a href="#mare">Tábua de maré</a></div>
+   <div><h4>Contato</h4><a href="${WHATS}" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">Instagram</a><span>9h às 19h</span></div>
   </div>
-  <p class="pw">Powered by <b>AdaptStudio</b></p>
-  <p class="legal">${EMPRESA} · CNPJ ${CNPJ}</p>`;
+  <div class="rd-marca"><a class="marca" href="#">Adapt<span>Tour</span></a><p>Passeios de lancha e buggy em Maragogi.</p></div>
+  <div class="rd-fim"><p>© ${new Date().getFullYear()} AdaptTour. Powered by AdaptStudio.</p><p>${EMPRESA} · CNPJ ${CNPJ}</p></div>`;
 
  $('fab').href=WHATS;
  addEventListener('hashchange',rota);
