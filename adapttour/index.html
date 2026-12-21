@@ -143,7 +143,7 @@ button{font:inherit;color:inherit}
 </div>
 <div class="barra" id="barra" hidden></div>
 <button class="som" id="som" aria-label="Tocar música de fundo" aria-pressed="false"><svg><use href="#i-som"/></svg></button>
-<audio id="musica" src="musica.mp3" loop preload="none"></audio>
+<audio id="musica" src="musica.mp3" loop preload="auto" autoplay></audio>
 
 <script>
 {
@@ -197,16 +197,22 @@ button{font:inherit;color:inherit}
   ['Onde é o ponto de encontro?',`${p.encontro}${p.embarque?', com embarque na '+p.embarque:''}. O link do mapa está logo acima.`]
  ];
 
- const mus=$('musica'),som=$('som');mus.volume=.35;
+ const mus=$('musica'),som=$('som');mus.volume=.35;mus.preload='auto';
+ const marca=on=>{som.classList.toggle('on',on);som.setAttribute('aria-pressed',on)};
+ let parou=false;
+ const toca=()=>{if(parou||!mus.paused)return;mus.play().then(()=>marca(true)).catch(()=>{})};
+ toca();
+ const primeiro=e=>{if(e.target.closest&&e.target.closest('#som'))return;toca();if(!mus.paused||parou)['pointerdown','touchend','keydown'].forEach(t=>removeEventListener(t,primeiro,true))};
+ ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,primeiro,true));
  som.addEventListener('click',async()=>{
-  if(mus.paused){try{await mus.play();som.classList.add('on');som.setAttribute('aria-pressed','true')}catch(e){}}
-  else{mus.pause();som.classList.remove('on');som.setAttribute('aria-pressed','false')}
+  if(mus.paused){parou=false;try{await mus.play();marca(true)}catch(e){}}
+  else{parou=true;mus.pause();marca(false)}
  });
 
  function inicio(){
   $('topo').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>`;$('topo').append(som);
   $('tela').innerHTML=`<div class="view">
-   <div class="hero"><img src="f/l6.jpg" alt="Águas azuis e recifes de Maragogi vistos de cima"><div class="htx"><h1>Escolha seu passeio</h1><p>Litoral de Maragogi</p></div></div>
+   <div class="ola"><h1>Escolha seu passeio</h1><p>Lancha e buggy no litoral de Maragogi</p></div>
    <div class="lista">${ordem.map(k=>{const p=passeios[k];return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}<span class="tag">${ic('rel')}${p.duracao}</span></div>
