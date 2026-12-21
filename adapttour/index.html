@@ -29,15 +29,18 @@ button{font:inherit;color:inherit}
 .app main{flex:1}
 body.compra .rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .capa-home{position:relative;height:clamp(330px,46svh,430px);margin:-60px 0 0;overflow:hidden;border-radius:0 0 30px 30px;background:#0d3b45}
-.capa-home img{width:100%;height:100%;object-fit:cover}
-.capa-home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,38,.45) 0,rgba(4,30,38,0) 22%,rgba(4,30,38,0) 45%,rgba(4,30,38,.78) 100%)}
+.capa-home img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.capa-home img.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.capa-home img{transition:none}}
+.capa-home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,.05) 38%,rgba(0,0,0,.72) 78%,rgba(0,0,0,.82) 100%)}
 .capa-home .ctx{position:absolute;left:20px;right:20px;bottom:24px;z-index:1;color:#fff}
 .capa-home h1{font-size:clamp(38px,11vw,50px);line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .capa-home p{margin:10px 0 0;font-size:18px;font-weight:600;opacity:.95}
 .bt-capa{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
 .bt-capa svg{width:18px;height:18px;color:var(--lar)}
 body.home .topo{background:transparent;backdrop-filter:none;transition:background .25s}
-body.home .topo .marca{color:#fff;transition:color .25s}
+body.home .topo .marca{color:#fff;transition:color .25s;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+body.home .topo.solido .marca{text-shadow:none}
 body.home .topo.solido{background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
 body.home .topo.solido .marca{color:var(--ink)}
 .lista{padding-top:20px}
@@ -281,6 +284,9 @@ body.compra .fab{display:none}
   }
  };
  const ordem=['lancha','buggy'];
+ // Fotos que alternam na capa: [arquivo, enquadramento]
+ const CAPA=[['l6','50% 60%'],['b3','50% 40%'],['l2','50% 30%'],['b6','50% 40%'],['l4','50% 50%']];
+ let capaTimer;
 
  // Combo lancha + buggy: preço fixo por pacote. "separado" = soma dos preços normais.
  const COMBO={
@@ -319,8 +325,8 @@ body.compra .fab{display:none}
  function inicio(){
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
-   <section class="capa-home"><img src="f/l6.jpg" alt="Lancha nas piscinas naturais de Maragogi" style="object-position:50% 60%">
-    <div class="ctx"><h1>Lancha e buggy em Maragogi</h1><p>Piscinas naturais, praias e fotos inclusas.</p></div></section>
+   <section class="capa-home">${CAPA.map(([f,pos],i)=>`<img src="f/${f}.jpg" alt="" style="object-position:${pos}"${i?' class="cf" decoding="async"':' class="cf on"'}>`).join('')}
+    <div class="ctx"><h1>Lancha e buggy em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
@@ -343,6 +349,8 @@ body.compra .fab{display:none}
     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja o melhor dia para as piscinas</span>${ic('dir')}</a>
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
+  clearInterval(capaTimer);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;capaTimer=setInterval(()=>{const im=document.querySelectorAll('.capa-home img');if(!im.length)return clearInterval(capaTimer);im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},4500)}
  }
  addEventListener('scroll',()=>$('topo').classList.toggle('solido',scrollY>40),{passive:true});
 
