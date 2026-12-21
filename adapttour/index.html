@@ -29,7 +29,7 @@ button{font:inherit;color:inherit}
 .app main{flex:1}
 body.compra .rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .capa-home{position:relative;margin:-60px 0 0;aspect-ratio:3/4;max-height:720px;width:100%;overflow:hidden;border-radius:0 0 28px 28px;background:#0d3b45}
-.capa-home>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity 1.1s ease}
+.capa-home>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;opacity:0;transition:opacity 1.1s ease}
 .capa-home>img.on{opacity:1}
 .capa-home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.2) 22%,rgba(0,0,0,0) 38%,rgba(0,0,0,0) 80%,rgba(0,0,0,.3) 100%)}
 .capa-home .ctx{position:absolute;left:20px;right:20px;top:calc(66px + env(safe-area-inset-top));z-index:2;color:#fff}
@@ -297,7 +297,7 @@ body.compra .fab{display:none}
  };
  const ordem=['lancha','buggy'];
  // Fotos que alternam na capa: [arquivo, enquadramento]
- const CAPA=[['l4','','Lancha','Piscinas naturais'],['b4','','Buggy','Praias de Maragogi'],['l3','','Lancha','Passeio de 2h30'],['b5','','Buggy','Até 4 pessoas'],['b3','','Buggy','Praia de Antunes']];
+ const CAPA=[['l4',1.32,'Lancha','Piscinas naturais'],['b4',1.1,'Buggy','Praias de Maragogi'],['l3',1.28,'Lancha','Passeio de 2h30'],['b5',1,'Buggy','Até 4 pessoas'],['b3',1.12,'Buggy','Praia de Antunes']];
  let capaTimer;
 
  // Combo lancha + buggy: preço fixo por pacote. "separado" = soma dos preços normais.
@@ -337,7 +337,7 @@ body.compra .fab{display:none}
  function inicio(){
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
-   <section class="capa-home">${CAPA.map(([f],i)=>`<img src="f/${f}.jpg" alt=""${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Lancha e buggy<br>em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div>
+   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Lancha e buggy<br>em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div>
     <span class="legenda" id="legenda"><b>${CAPA[0][2]}</b>${CAPA[0][3]}</span><div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
