@@ -334,6 +334,13 @@ body:not(.home) .topo .marca span,.rd-marca .marca span{color:#0578A6}
 .tag,.ilus,.ativo{color:#fff!important;background:rgba(14,22,26,.38)!important;border:1px solid rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;text-shadow:none!important;box-shadow:none!important}
 .ativo .pt{box-shadow:0 0 0 3px rgba(49,238,51,.25)}
 .ativo.fora .pt{box-shadow:0 0 0 3px rgba(255,187,0,.25)}
+
+.rodape{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+.rd-ic{display:flex;gap:10px;margin:2px 0 8px}
+.rd-ic a{width:44px;height:44px;border-radius:50%;display:grid!important;place-items:center;padding:0!important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff}
+.rd-ic .ic{width:21px;height:21px}
+.rd-h{display:flex!important;align-items:center;gap:7px}
+.rd-h .ic{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -677,9 +684,9 @@ body:not(.home) .topo .marca span,.rd-marca .marca span{color:#0578A6}
  $('rodape').innerHTML=`
   <div class="rd-nav">
    <div><h4>Passeios</h4><a href="#lancha">Lancha</a><a href="#buggy">Buggy</a></div>
-   <div><h4>Contato</h4><a href="${WHATS}" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">Instagram</a><span>9h às 19h</span></div>
+   <div><h4>Contato</h4><div class="rd-ic"><a href="${WHATS}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic('zap')}</a><a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener" aria-label="Instagram">${ic('ig')}</a></div><span class="rd-h">${ic('rel')}9h às 19h</span></div>
   </div>
-  <div class="rd-marca"><a class="marca" href="#">Adapt<span>Tour</span></a><p>Passeios de lancha e buggy em Maragogi.</p></div>
+  <div class="rd-marca"><a class="marca" href="#">Adapt<span>Tour</span></a><p>Agência vendedora dos melhores passeios em Maragogi e Porto de Galinhas.</p></div>
   <div class="rd-fim"><p>© ${new Date().getFullYear()} AdaptTour. Powered by AdaptStudio.</p><p>${EMPRESA} · CNPJ ${CNPJ}</p></div>`;
 
  $('fab').href=WHATS;
