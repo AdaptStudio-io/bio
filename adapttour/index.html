@@ -49,7 +49,7 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .lista{display:grid;gap:16px;padding:20px}
 .opcao{display:block;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--linha);box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);transition:transform .2s,box-shadow .2s}
 .opcao:active{transform:scale(.985)}
-.ft{position:relative;aspect-ratio:16/11;background:#0d3b45}
+.ft{position:relative;aspect-ratio:4/3;background:#0d3b45}
 .ft img{width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:700;font-size:13.5px;padding:6px 11px;border-radius:99px}
 .tag svg{width:15px;height:15px;color:var(--lar)}
@@ -74,7 +74,7 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .pontos i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s}
 .pontos i.on{width:20px;background:#fff}
 .ilus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
-.promo{position:absolute;right:12px;top:12px;background:#E0245E;color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:99px}
+.promo{position:absolute;left:12px;bottom:12px;background:#E0245E;color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:99px}
 .promo-box{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#FFE9EF;color:#8A1538;display:grid;gap:2px;font-size:15px}
 .faq details{border-bottom:1px solid var(--linha)}
 .faq summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-weight:600;font-size:16px;position:relative}
@@ -85,7 +85,7 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .cont{padding:22px 20px 0}
 .cont h1{font-size:34px}
 .local{color:var(--suave);margin:6px 0 0;font-size:17px}
-.tag2{top:auto;bottom:12px}
+.tag2{left:auto;right:12px}
 .pe{justify-content:flex-start}
 .mare-link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#e8f7f8;color:#0b5560;text-decoration:none;margin-top:16px}
 .mare-link>svg{width:26px;height:26px;flex:none}
@@ -268,7 +268,10 @@ body.compra .fab{display:none}
  const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
  const rs=n=>'R$'+n.toLocaleString('pt-BR');
  const nota=p=>p.porCarro?'por buggy':'por pessoa';
- const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}" ${i?'loading="lazy"':''}>`:'';
+ // Enquadramento de cada foto quando é cortada (posição do assunto: x% y%).
+ const FOCO={l1:'60% 78%',l2:'50% 45%',l5:'50% 62%',b1:'50% 80%',b2:'50% 62%',b3:'50% 72%',b4:'50% 70%',b5:'50% 68%',b6:'50% 68%',b7:'50% 62%'};
+ const pos=f=>FOCO[f]?` style="object-position:${FOCO[f]}"`:'';
+ const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}"${pos(p.fotos[i])} ${i?'loading="lazy"':''}>`:'';
  const topo=(volta)=>{$('topo').innerHTML=(volta?`<button class="voltar" id="volta">${ic('esq')}Passeios</button>`:'')+`<a class="marca" href="#">Adapt<span>Tour</span></a>`;if(volta)$('volta').onclick=()=>{location.hash=''}};
 
  const faq=k=>{const p=passeios[k],v=valor(k);return [
@@ -290,13 +293,13 @@ body.compra .fab{display:none}
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
      <div class="corpo">
-      <div class="lin"><h2>${p.curto}</h2><div class="pr"><b>${rs(v.preco)}</b><small>${p.porCarro?`por buggy · até ${p.lugares} pessoas (${rs(v.preco/p.lugares)} cada)`:nota(p)}</small></div></div>
+      <div class="lin"><h2>${p.curto}</h2><div class="pr"><b>${rs(v.preco)}</b><small>${p.porCarro?`por buggy<br>até ${p.lugares} pessoas (${rs(v.preco/p.lugares)} cada)`:nota(p)}</small></div></div>
       <p>${p.paradas.join(' · ')}</p>
       <div class="pe"><span class="ver">Ver e reservar ${ic('dir')}</span></div>
      </div>
     </a>`}).join('')}
     <a class="opcao combo" href="#combo">
-     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha" loading="lazy"><img src="f/b1.jpg" alt="Buggy" loading="lazy"><span class="tag">${ic('rel')}2 passeios</span></div>
+     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha"${pos('l1')} loading="lazy"><img src="f/b1.jpg" alt="Buggy"${pos('b1')} loading="lazy"><span class="tag">${ic('rel')}2 passeios</span></div>
      <div class="corpo">
       <div class="lin"><h2>Combo lancha + buggy</h2></div>
       <div class="pacs">${COMBO.pacotes.map(c=>`<div><small>${c.nome}</small><b>${rs(c.preco)}</b><s>${rs(c.separado)}</s><em>Economize ${rs(c.separado-c.preco)}</em></div>`).join('')}</div>
@@ -431,7 +434,7 @@ body.compra .fab{display:none}
   const L=passeios.lancha,B=passeios.buggy;
   topo(true);
   $('tela').innerHTML=`<div class="view">
-   <div class="capa"><div class="trilho" id="trilho">${COMBO.fotos.map((f,i)=>`<img src="f/${f}.jpg" alt="${COMBO.nome}" ${i?'loading="lazy"':''}>`).join('')}</div>
+   <div class="capa"><div class="trilho" id="trilho">${COMBO.fotos.map((f,i)=>`<img src="f/${f}.jpg" alt="${COMBO.nome}"${pos(f)} ${i?'loading="lazy"':''}>`).join('')}</div>
     <span class="ilus">Imagens de exemplo</span>
     <div class="pontos" id="pontos">${COMBO.fotos.map(()=>'<i></i>').join('')}</div></div>
    <div class="cont">
