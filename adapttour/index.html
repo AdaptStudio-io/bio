@@ -361,6 +361,14 @@ body:not(.home) .topo .marca span,.rd-marca .marca span{color:#0578A6}
 .cmp input:focus,.cmp select:focus{outline-color:#BFDDEA!important;border-color:#0578A6!important}
 .pac .lr em,.pacs em,.pac em{background:rgba(255,162,3,.16)!important;color:#A35F00!important;border-radius:99px;padding:2px 8px}
 .pac:has(input:checked){background:#FFF6E6!important}
+
+/* selo de desconto: vidro fumê + pulso laranja (mesma linguagem do selo de atendimento) */
+.opcao.combo .selo{display:inline-flex!important;align-items:center;gap:8px;padding:8px 14px 8px 12px!important;font-size:15px!important;font-weight:700!important;color:#fff!important;background:rgba(14,22,26,.42)!important;border:1px solid rgba(255,162,3,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;box-shadow:0 0 0 0 rgba(255,162,3,.5),0 6px 22px rgba(255,162,3,.28)!important;animation:brilho 2.4s ease-in-out infinite}
+.opcao.combo .selo strong{color:#FFA203;font-weight:800}
+.selo .pt{position:relative;width:9px;height:9px;border-radius:50%;background:#FFA203;flex:none;box-shadow:0 0 0 3px rgba(255,162,3,.3)}
+.selo .pt::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulso 1.3s ease-out .4s infinite}
+@keyframes brilho{0%,100%{box-shadow:0 0 0 0 rgba(255,162,3,0),0 6px 22px rgba(255,162,3,.22)}50%{box-shadow:0 0 0 4px rgba(255,162,3,.18),0 6px 26px rgba(255,162,3,.45)}}
+@media(prefers-reduced-motion:reduce){.opcao.combo .selo,.selo .pt::after{animation:none}}
 </style>
 </head>
 <body>
@@ -476,7 +484,7 @@ body:not(.home) .topo .marca span,.rd-marca .marca span{color:#0578A6}
      </div>
     </a>`}).join('')}
     <a class="opcao combo" href="#combo">
-     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha"${pos('l1')} loading="lazy"><img src="f/b1.jpg" alt="Buggy"${pos('b1')} loading="lazy"><span class="tag">${ic('rel')}2 passeios</span><span class="selo">Economize até ${rs(Math.max(...COMBO.pacotes.map(c=>c.separado-c.preco)))}</span></div>
+     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha"${pos('l1')} loading="lazy"><img src="f/b1.jpg" alt="Buggy"${pos('b1')} loading="lazy"><span class="tag">${ic('rel')}2 passeios</span><span class="selo"><b class="pt"></b>Economize até <strong>${rs(Math.max(...COMBO.pacotes.map(c=>c.separado-c.preco)))}</strong></span></div>
      <div class="corpo">
       <h2>Combo lancha + buggy</h2>
       <p>Os dois passeios juntos, por menos.</p>
