@@ -96,14 +96,14 @@ body.home .topo.solido .marca{color:var(--ink)}
 .pe .ver{color:var(--lar);font-weight:700}
 .pe .ver svg{width:16px;height:16px}
 /* passeio */
-.capa{position:relative;margin:0 20px;border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:#0d3b45}
+.capa{position:relative;margin:0 20px;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#0d3b45}
 .capa .trilho{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .capa .trilho::-webkit-scrollbar{display:none}
 .capa img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.pontos{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.pontos{position:absolute;bottom:16px;left:0;right:16px;display:flex;justify-content:flex-end;gap:6px;pointer-events:none}
 .pontos i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s}
 .pontos i.on{width:20px;background:#fff}
-.ilus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.ilus{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.45);color:#fff;font-size:14px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
 .promo{position:absolute;left:12px;bottom:12px;background:#E0245E;color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:99px}
 .promo-box{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#FFE9EF;color:#8A1538;display:grid;gap:2px;font-size:15px}
 .faq details{border-bottom:1px solid var(--linha)}
@@ -289,7 +289,7 @@ body.compra .fab{display:none}
   buggy:{
    nome:'Passeio de buggy', curto:'Buggy', onde:'Litoral de Maragogi', duracao:'2h30',
    preco:380, sinal:180, porCarro:true, lugares:4, veiculo:['buggy','buggies'],
-   fotos:['b1','b2','b7','b4','b5','b3','b6'],
+   fotos:['b1','b4','b7','b5','b3','b6'],
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'', encontro:'Zé do Chopp',
    mapa:'https://maps.google.com/?q=-8.988880,-35.200573'
@@ -321,7 +321,7 @@ body.compra .fab{display:none}
  const nota=p=>p.porCarro?'por buggy':'por pessoa';
  const unid=p=>p.porCarro?'/buggy':'/pessoa';
  // Enquadramento de cada foto quando é cortada (posição do assunto: x% y%).
- const FOCO={l1:'60% 78%',l2:'50% 45%',l5:'50% 62%',b1:'50% 80%',b2:'50% 62%',b3:'50% 72%',b4:'50% 70%',b5:'50% 68%',b6:'50% 68%',b7:'50% 62%'};
+ const FOCO={l1:'50% 90%',l2:'50% 65%',l3:'50% 96%',l4:'50% 100%',l5:'50% 40%',l6:'50% 88%',b1:'50% 100%',b2:'50% 39%',b3:'50% 91%',b4:'50% 93%',b5:'50% 72%',b6:'50% 76%',b7:'50% 87%'};
  const pos=f=>FOCO[f]?` style="object-position:${FOCO[f]}"`:'';
  const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}"${pos(p.fotos[i])} ${i?'loading="lazy"':''}>`:'';
  const topo=(volta)=>{$('topo').innerHTML=(volta?`<button class="voltar" id="volta">${ic('esq')}Passeios</button>`:'')+`<a class="marca" href="#">Adapt<span>Tour</span></a>`;if(volta)$('volta').onclick=()=>{location.hash=''}};
