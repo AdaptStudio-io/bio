@@ -140,6 +140,10 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .pac .vl b{font:800 22px Archivo,sans-serif}
 .obs{color:var(--suave);font-size:15px;margin:12px 0 0}
 .sub3{font-size:17px;margin:14px 0 4px;color:var(--suave)}
+.ctl button.max{opacity:.35}
+.limite{margin:2px 0 0;padding:10px 12px;border-radius:12px;background:#fff4ea;color:#8a4300;font-size:15px}
+.limite.pisca{animation:pisca .5s}
+@keyframes pisca{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .bt.grande{width:100%;height:58px;font-size:17px;background:#25D366}
 .bt.off{background:#c9ced2;pointer-events:auto}
 .falta{text-align:center;margin:10px 0 0;color:var(--suave);font-size:15px}
@@ -227,7 +231,7 @@ body.compra .fab{display:none}
  const passeios={
   lancha:{
    nome:'Lancha compartilhada', curto:'Lancha', onde:'Litoral de Maragogi', duracao:'2h30',
-   preco:150, sinal:60, porCarro:false,
+   preco:150, sinal:60, porCarro:false, lugares:8, veiculo:['lancha','lanchas'],
    fotos:['l1','l2','l3','l4','l5','l6'],
    paradas:['Piscinas naturais','Praia de Antunes','Caminho de Moisés'],
    embarque:'Praia de Barra Grande', encontro:'Rua da Marina',
@@ -235,7 +239,7 @@ body.compra .fab{display:none}
   },
   buggy:{
    nome:'Passeio de buggy', curto:'Buggy', onde:'Litoral de Maragogi', duracao:'2h30',
-   preco:380, sinal:180, porCarro:true, lugares:4,
+   preco:380, sinal:180, porCarro:true, lugares:4, veiculo:['buggy','buggies'],
    fotos:['b1','b2','b7','b4','b5','b3','b6'],
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'', encontro:'Zé do Chopp',
@@ -354,9 +358,10 @@ body.compra .fab{display:none}
       <select id="f-hora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option></select>
       <small>O horário exato a gente confirma com você.</small></label>
      <div class="cmp"><b>3. Quem vai</b>
+      ${step('f-car',p.veiculo[1][0].toUpperCase()+p.veiculo[1].slice(1),1,1,`Máx. ${p.lugares} pessoas por ${p.veiculo[0]}`)}
       ${step('f-ad','Adultos',1,2)}
       ${step('f-cr','Crianças',0,0,'Valor confirmado no WhatsApp')}
-      ${p.porCarro?`<small>Cada buggy leva até ${p.lugares} pessoas.</small>`:''}
+      <p class="limite" id="f-lim" hidden></p>
      </div>
      <label class="cmp"><b>4. Onde você está hospedado</b><input type="text" id="f-onde" placeholder="Ex.: Pousada, hotel ou bairro" autocomplete="off"></label>
      <label class="cmp"><b>5. Seu telefone <i>(opcional)</i></b><input type="tel" id="f-tel" placeholder="(81) 99999-9999" inputmode="tel" autocomplete="tel"></label>
@@ -379,11 +384,17 @@ body.compra .fab{display:none}
 
   const n=id=>$(id)?+$(id).value:0;
   const atualiza=()=>{
-   const ad=n('f-ad'),cr=n('f-cr'),car=p.porCarro?Math.ceil((ad+cr)/p.lugares):0;
+   const car=n('f-car'),cap=car*p.lugares;
+   // reduzir veículos tira pessoas que não cabem mais (crianças primeiro)
+   while(n('f-ad')+n('f-cr')>cap){if(n('f-cr')>0)$('f-cr').value=n('f-cr')-1;else $('f-ad').value=n('f-ad')-1}
+   const ad=n('f-ad'),cr=n('f-cr'),cheio=ad+cr>=cap;
+   document.querySelectorAll('button[data-s="f-ad"][data-d="1"],button[data-s="f-cr"][data-d="1"]').forEach(b=>b.classList.toggle('max',cheio));
+   $('f-lim').hidden=!cheio;
+   $('f-lim').textContent=`${ad+cr} de ${cap} lugares. Para mais pessoas, adicione ${car>1?'mais um':'outro'} ${p.veiculo[0]}.`;
    const qtd=p.porCarro?car:ad,total=qtd*v.preco,sinal=qtd*v.sinal;
    const data=$('f-data').value;
    $('f-total').innerHTML=`<div><span>Total</span><b>${rs(total)}</b></div>
-    <small>${p.porCarro?`${car} ${car>1?'buggies':'buggy'} para ${ad+cr} pessoas × ${rs(v.preco)}`:`${ad} adulto${ad>1?'s':''} × ${rs(v.preco)}`}${!p.porCarro&&cr?' · crianças a confirmar':''}</small>
+    <small>${p.porCarro?`${car} ${car>1?'buggies':'buggy'} para ${ad+cr} pessoas × ${rs(v.preco)}`:`${ad} adulto${ad>1?'s':''} × ${rs(v.preco)}`}${!p.porCarro&&cr?' · crianças a confirmar':''}${!p.porCarro&&car>1?` · ${car} lanchas`:''}</small>
     <div class="sn"><span>Sinal no Pix, pago na reserva</span><b>${rs(sinal)}</b></div>
     <small>O restante você paga no fim do passeio.</small>`;
    const ok=!!data;
@@ -398,7 +409,7 @@ body.compra .fab{display:none}
     `*Data:* ${dt}`,
     `*Horário:* ${$('f-hora').value}`,
     `*Pessoas:* ${pes}`,
-    p.porCarro?`*Buggies:* ${car}`:'',
+    p.porCarro||car>1?`*${p.porCarro?'Buggies':'Lanchas'}:* ${car}`:'',
     onde?`*Hospedagem:* ${onde}`:'',
     tel?`*Telefone:* ${tel}`:'',
     `*Total:* ${rs(total)}${!p.porCarro&&cr?' (crianças a confirmar)':''}`,
@@ -407,7 +418,7 @@ body.compra .fab{display:none}
    $('f-ir').href=wa(linhas.join('\n'));
   };
   $('reserva').addEventListener('input',atualiza);
-  $('reserva').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const o=$(b.dataset.s);o.value=Math.max(+o.dataset.min,+o.value+ +b.dataset.d);atualiza()});
+  $('reserva').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;if(b.classList.contains('max')){$('f-lim').classList.remove('pisca');void $('f-lim').offsetWidth;$('f-lim').classList.add('pisca');return}const o=$(b.dataset.s);o.value=Math.max(+o.dataset.min,+o.value+ +b.dataset.d);atualiza()});
   $('f-ir').addEventListener('click',e=>{if($('f-ir').classList.contains('off')){e.preventDefault();$('f-data').focus()}});
   atualiza();
   if('IntersectionObserver' in window){const ob=new IntersectionObserver(([e])=>$('barra').classList.toggle('some',e.isIntersecting),{threshold:.15});ob.observe($('reserva'))}
