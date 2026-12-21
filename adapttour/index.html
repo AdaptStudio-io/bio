@@ -157,7 +157,9 @@ body.compra .fab{display:none}
 <script>
 {
  // Número de WhatsApp para reservas (só dígitos, com 55 e DDD). Vazio = botão vira "Como chegar".
- const WHATS='https://wa.me/message/LTMHRDHV5ZHDJ1';
+ const NUM='5581987950719';
+ const wa=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
+ const WHATS=wa('Oi! Vim pelo site da AdaptTour e quero reservar um passeio.');
  const INSTA='adapttour';
  const EMPRESA='AdaptStudio Produções Audiovisuais LTDA';
  const CNPJ='62.015.686/0001-41';
@@ -195,7 +197,7 @@ body.compra .fab{display:none}
  const $=id=>document.getElementById(id);
  const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
  const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}" ${i?'loading="lazy"':''}>`:'';
- const zap=p=>WHATS;
+ const zap=p=>wa(`Oi! Vim pelo site da AdaptTour e quero reservar o passeio de ${p.curto.toLowerCase()}.`);
 
 
  const faq=p=>[
