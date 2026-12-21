@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passeio de Buggy</title>
+<meta property="og:title" content="Passeio de Buggy">
+<meta property="og:description" content="Cerca de 2h30 por Burgalhau, Antunes, Xaréu e Bruna. Fotos inclusas em todas as paradas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sol:#FFCE1F;--mar:#0c8fa3;--fundo:light-dark(#ffffff,#0a1d22);--ink:light-dark(#0f2429,#eef5f5);--suave:light-dark(#566a6f,#a9bcbf);--linha:light-dark(#e3ecec,#1c3840);--areia:light-dark(#f7f3e8,#0f262c);--escuro:#08343c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--fundo);color:var(--ink);font:16.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.015em}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+button{font:inherit}
+
+/* barra fixa */
+.barra{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,box-shadow .25s}
+.barra .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.barra .nome{font:800 18px Archivo,sans-serif;color:#fff;text-decoration:none}
+.barra nav{display:flex;gap:26px;align-items:center}
+.barra nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.barra.solida{background:var(--fundo);box-shadow:0 1px 0 var(--linha)}
+.barra.solida .nome,.barra.solida nav a{color:var(--ink)}
+.barra nav a.bt{color:#0f2429}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:14px;background:var(--sol);color:#0f2429;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:transform .15s}
+.bt:hover{transform:translateY(-1px)}
+.bt.sec{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.bt:focus-visible,.barra a:focus-visible,button:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+.bt svg{width:18px;height:18px;flex:none}
+
+/* capa */
+.capa{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;color:#fff;background:var(--escuro) url(f/b1.jpg) 50% 72%/cover}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,36,.45) 0,rgba(4,30,36,0) 22%,rgba(4,30,36,.15) 38%,rgba(4,30,36,.72) 62%,rgba(4,30,36,.92) 100%)}
+.capa .w{position:relative;z-index:1;width:100%;padding-bottom:40px}
+.capa h1{font-size:clamp(44px,8.5vw,92px);max-width:11ch}
+.capa p{font-size:clamp(17px,2.2vw,20px);max-width:34ch;margin:14px 0 26px;color:#e9f3f3}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);font-size:14px;font-weight:500}
+.chips svg{width:16px;height:16px}
+
+section{padding:80px 0}
+.tit{max-width:640px;margin-bottom:36px}
+.tit h2{font-size:clamp(30px,4.6vw,46px)}
+.tit p{color:var(--suave);margin:12px 0 0;font-size:17px}
+
+/* resumo */
+.resumo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.resumo div{border:1px solid var(--linha);border-radius:20px;padding:24px}
+.resumo svg{width:28px;height:28px;color:var(--mar)}
+.resumo b{display:block;font:800 26px/1.1 Archivo,sans-serif;margin:14px 0 4px}
+.resumo span{color:var(--suave);font-size:15px}
+
+/* roteiro */
+.roteiro{background:var(--areia)}
+.rota{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.rota ol{list-style:none;margin:0;padding:0;position:relative}
+.rota ol::before{content:"";position:absolute;left:21px;top:26px;bottom:26px;border-left:3px dashed var(--mar);opacity:.6}
+.rota li{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0}
+.rota li i{width:46px;height:46px;border-radius:50%;background:var(--mar);color:#fff;display:grid;place-items:center;font:700 16px "Plus Jakarta Sans",sans-serif;font-style:normal;box-shadow:0 0 0 6px var(--areia)}
+.rota li.ponta i{background:var(--escuro);color:var(--sol)}
+.rota li.ponta i svg{width:20px;height:20px}
+.rota li b{font:800 clamp(21px,2.6vw,26px)/1.15 Archivo,sans-serif;display:block}
+.rota li small{color:var(--suave);font-size:14.5px}
+.rota figure{margin:0;position:relative}
+.rota figure img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%}
+
+/* como funciona */
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:p}
+.passos div{background:var(--areia);border-radius:20px;padding:26px;counter-increment:p}
+.passos div::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--sol);color:#0f2429;font:800 18px Archivo,sans-serif;margin-bottom:18px}
+.passos h3{font-size:21px;margin-bottom:6px}
+.passos p{margin:0;color:var(--suave);font-size:15.5px}
+
+/* galeria */
+.fotos{background:var(--escuro);color:#fff}
+.fotos .tit p{color:#bcd2d4}
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.galeria::-webkit-scrollbar{display:none}
+.galeria button{flex:none;width:min(74vw,330px);padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:start;border-radius:20px;overflow:hidden}
+.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s}
+.galeria button:hover img{transform:scale(1.03)}
+.ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.pontos{display:flex;gap:7px}
+.pontos i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .25s,background .25s}
+.pontos i.on{width:24px;background:var(--sol)}
+.setas{display:flex;gap:10px}
+.setas button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.setas svg{width:20px;height:20px}
+
+/* encontro */
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;border:1px solid var(--linha)}
+.card .txt{padding:44px}
+.card .local{display:flex;gap:14px;align-items:center;margin:22px 0 10px}
+.card .local svg{width:44px;height:44px;flex:none;color:var(--mar)}
+.card .local b{font:800 clamp(28px,4vw,38px)/1 Archivo,sans-serif;display:block}
+.card .local small{color:var(--suave)}
+.card .acoes{margin-top:26px}
+.card .bt.sec{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.copiado{font-size:14px;color:var(--mar);min-height:20px;margin-top:10px}
+.card img{width:100%;height:100%;object-fit:cover;min-height:300px}
+
+footer{padding:36px 0 120px;color:var(--suave);font-size:14px;border-top:1px solid var(--linha)}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* barra inferior no celular */
+.fixo{display:none}
+
+/* tela cheia */
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(3,16,19,.94);display:none;align-items:center;justify-content:center;padding:60px 16px}
+.zoom.on{display:flex}
+.zoom img{max-height:100%;max-width:100%;border-radius:14px;object-fit:contain}
+.zoom button{position:absolute;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.zoom svg{width:22px;height:22px}
+.zoom .x{top:16px;right:16px}.zoom .a{left:16px;top:50%}.zoom .p{right:16px;top:50%}
+
+@media(max-width:820px){
+ .barra nav a:not(.bt){display:none}
+ .rota,.card{grid-template-columns:minmax(0,1fr)}
+ .rota{gap:32px}
+ .rota figure{order:-1}
+ .rota figure img{aspect-ratio:4/3}
+ .resumo,.passos{grid-template-columns:minmax(0,1fr)}
+ .resumo div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:18px 20px}
+ .resumo svg{grid-row:span 2}
+ .resumo b{margin:0;font-size:22px}
+ .card .txt{padding:30px 22px}
+ .card img{max-height:300px;min-height:0;aspect-ratio:4/3}
+ section{padding:60px 0}
+ .zoom .a,.zoom .p{top:auto;bottom:16px}.zoom .a{left:calc(50% - 60px)}.zoom .p{right:calc(50% - 60px)}
+ .fixo{display:flex;position:fixed;inset:auto 0 0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--fundo);box-shadow:0 -1px 0 var(--linha);gap:10px;align-items:center;transform:translateY(110%);transition:transform .25s}
+ .fixo.on{transform:none}
+ .fixo div{flex:1;font-size:13.5px;color:var(--suave);line-height:1.3}
+ .fixo div b{display:block;color:var(--ink);font-size:15px}
+ .fixo .bt{min-height:46px;padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="rel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+ <symbol id="onda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="16" cy="7" r="3"/></symbol>
+ <symbol id="esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="copia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+</svg>
+
+<header class="barra" id="barra">
+ <div class="w">
+  <a class="nome" href="#topo">Passeio de Buggy</a>
+  <nav>
+   <a href="#roteiro">Roteiro</a>
+   <a href="#como">Como funciona</a>
+   <a href="#fotos">Fotos</a>
+   <a class="bt" href="#encontro" style="min-height:42px;padding:0 18px">Ponto de encontro</a>
+  </nav>
+ </div>
+</header>
+
+<section class="capa" id="topo" style="padding:0">
+ <div class="w">
+  <div class="chips">
+   <span><svg><use href="#rel"/></svg>Cerca de 2h30</span>
+   <span><svg><use href="#onda"/></svg>4 praias</span>
+   <span><svg><use href="#cam"/></svg>Fotos inclusas</span>
+  </div>
+  <h1>Passeio de Buggy pelas praias</h1>
+  <p>Cerca de 2h30 explorando algumas das praias mais bonitas da região, com paradas para curtir e fotografar.</p>
+  <div class="acoes">
+   <a class="bt" href="#roteiro">Ver o roteiro</a>
+   <a class="bt sec" href="#encontro"><svg><use href="#pin"/></svg>Ponto de encontro</a>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="w">
+  <div class="resumo">
+   <div><svg><use href="#rel"/></svg><b>Cerca de 2h30</b><span>de passeio de buggy</span></div>
+   <div><svg><use href="#onda"/></svg><b>4 paradas</b><span>em praias da região</span></div>
+   <div><svg><use href="#cam"/></svg><b>Fotos inclusas</b><span>em todas as paradas, feitas com o celular</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="roteiro" id="roteiro">
+ <div class="w rota">
+  <div>
+   <div class="tit">
+    <h2>O roteiro</h2>
+    <p>Saída do Zé do Chopp e quatro paradas pelo caminho.</p>
+   </div>
+   <ol id="paradas"></ol>
+  </div>
+  <figure><img src="f/b3.jpg" alt="Casal ao lado do buggy amarelo, com coqueiros e mar ao fundo" loading="lazy"></figure>
+ </div>
+</section>
+
+<section id="como">
+ <div class="w">
+  <div class="tit"><h2>Como funciona</h2></div>
+  <div class="passos">
+   <div><h3>Encontro</h3><p>Você encontra a equipe no Zé do Chopp, o ponto de saída do passeio.</p></div>
+   <div><h3>Passeio de buggy</h3><p>Cerca de 2h30 pelo litoral, com paradas em Burgalhau, Antunes, Xaréu e Bruna.</p></div>
+   <div><h3>Fotos em cada parada</h3><p>Em todas as paradas são feitas fotos suas com o celular. Já estão inclusas no passeio.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="fotos" id="fotos">
+ <div class="w">
+  <div class="tit">
+   <h2>Fotos em todas as paradas</h2>
+   <p>Fotos inclusas em todas as paradas, feitas com o celular. Toque em uma foto para ampliar.</p>
+  </div>
+  <div class="galeria" id="galeria" tabindex="0" aria-label="Fotos do passeio"></div>
+  <div class="ctrl">
+   <div class="pontos" id="pontos"></div>
+   <div class="setas">
+    <button id="ant" aria-label="Foto anterior"><svg><use href="#esq"/></svg></button>
+    <button id="prox" aria-label="Próxima foto"><svg><use href="#dir"/></svg></button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="encontro">
+ <div class="w">
+  <div class="card">
+   <div class="txt">
+    <h2>Ponto de encontro</h2>
+    <div class="local">
+     <svg><use href="#pin"/></svg>
+     <div><b>Zé do Chopp</b><small>O passeio sai daqui</small></div>
+    </div>
+    <div class="acoes">
+     <a class="bt" href="https://maps.google.com/?q=-8.988880,-35.200573" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Abrir no Google Maps</a>
+     <a class="bt sec" href="https://waze.com/ul?ll=-8.988880,-35.200573&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+    </div>
+    <button class="bt sec" id="copiar" style="margin-top:12px"><svg><use href="#copia"/></svg>Copiar localização</button>
+    <div class="copiado" id="copiado" aria-live="polite"></div>
+   </div>
+   <img src="f/b6.jpg" alt="Casal com o buggy amarelo na beira do mar" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="w"><span>Passeio de Buggy · cerca de 2h30 · 4 praias</span><a href="#topo">Voltar ao topo</a></div>
+</footer>
+
+<div class="fixo" id="fixo">
+ <div><b>Passeio de Buggy</b>Saída do Zé do Chopp</div>
+ <a class="bt" href="https://maps.google.com/?q=-8.988880,-35.200573" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Como chegar</a>
+</div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+ <img id="zimg" alt="">
+ <button class="x" id="zx" aria-label="Fechar"><svg><use href="#x"/></svg></button>
+ <button class="a" id="za" aria-label="Foto anterior"><svg><use href="#esq"/></svg></button>
+ <button class="p" id="zp" aria-label="Próxima foto"><svg><use href="#dir"/></svg></button>
+</div>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+
+ const paradas=[
+  ['Zé do Chopp','Ponto de encontro',1],
+  ['Burgalhau','1ª parada'],
+  ['Praia de Antunes','2ª parada'],
+  ['Praia de Xaréu','3ª parada'],
+  ['Praia da Bruna','4ª parada']
+ ];
+ let n=0;
+ $('paradas').innerHTML=paradas.map(([p,s,ponta])=>`<li class="${ponta?'ponta':''}"><i>${ponta?'<svg><use href="#pin"/></svg>':++n}</i><div><b>${p}</b><small>${s}</small></div></li>`).join('');
+
+ const fotos=[
+  ['b2','Mulher de pé em cima do buggy amarelo na praia'],
+  ['b4','Casal posando no buggy com o mar ao fundo'],
+  ['b5','Casal se beijando em cima do buggy'],
+  ['b1','Buggy amarelo estacionado diante do mar'],
+  ['b3','Casal ao lado do buggy entre coqueiros'],
+  ['b6','Casal de mãos dadas com o buggy na beira do mar']
+ ];
+ const g=$('galeria');
+ g.innerHTML=fotos.map(([f,a],i)=>`<button data-i="${i}" aria-label="Ampliar foto ${i+1}"><img src="f/${f}.jpg" alt="${a}" loading="lazy"></button>`).join('');
+ $('pontos').innerHTML=fotos.map(()=>'<i></i>').join('');
+ const itens=[...g.children],pts=[...$('pontos').children];
+ const atual=()=>Math.round(g.scrollLeft/(itens[0].offsetWidth+14));
+ const marca=()=>{const a=Math.min(atual(),fotos.length-1);pts.forEach((p,i)=>p.classList.toggle('on',i===a))};
+ g.addEventListener('scroll',marca,{passive:true});marca();
+ const passo=d=>{const i=Math.max(0,Math.min(fotos.length-1,atual()+d));g.scrollTo({left:itens[i].offsetLeft-g.offsetLeft,behavior:'smooth'})};
+ $('ant').addEventListener('click',()=>passo(-1));
+ $('prox').addEventListener('click',()=>passo(1));
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){passo(1);e.preventDefault()}if(e.key==='ArrowLeft'){passo(-1);e.preventDefault()}});
+
+ const z=$('zoom');let zi=0,volta=null;
+ const mostra=i=>{zi=(i+fotos.length)%fotos.length;$('zimg').src=`f/${fotos[zi][0]}.jpg`;$('zimg').alt=fotos[zi][1]};
+ const abre=i=>{volta=document.activeElement;mostra(i);z.classList.add('on');document.body.style.overflow='hidden';$('zx').focus()};
+ const fecha=()=>{z.classList.remove('on');document.body.style.overflow='';volta?.focus()};
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.i)});
+ $('zx').addEventListener('click',fecha);
+ $('za').addEventListener('click',()=>mostra(zi-1));
+ $('zp').addEventListener('click',()=>mostra(zi+1));
+ z.addEventListener('click',e=>{if(e.target===z)fecha()});
+ addEventListener('keydown',e=>{if(!z.classList.contains('on'))return;if(e.key==='Escape')fecha();if(e.key==='ArrowRight')mostra(zi+1);if(e.key==='ArrowLeft')mostra(zi-1)});
+ let x0=null;z.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ z.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)mostra(zi+(d<0?1:-1));x0=null});
+
+ $('copiar').addEventListener('click',async()=>{
+  const t='Zé do Chopp - https://maps.google.com/?q=-8.988880,-35.200573';
+  try{await navigator.clipboard.writeText(t);$('copiado').textContent='Localização copiada. Cole no WhatsApp ou no app de mapas.'}
+  catch{$('copiado').textContent=t}
+ });
+
+ const barra=$('barra'),fixo=$('fixo'),capa=$('topo'),enc=$('encontro');
+ const rolar=()=>{const fimCapa=capa.offsetHeight-70;barra.classList.toggle('solida',scrollY>fimCapa);
+  const r=enc.getBoundingClientRect();fixo.classList.toggle('on',scrollY>fimCapa&&!(r.top<innerHeight&&r.bottom>0))};
+ addEventListener('scroll',rolar,{passive:true});rolar();
+}
+</script>
+</body>
+</html>
