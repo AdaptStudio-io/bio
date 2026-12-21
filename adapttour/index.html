@@ -284,20 +284,16 @@ body.compra .fab{display:none}
  const topo=(volta)=>{$('topo').innerHTML=(volta?`<button class="voltar" id="volta">${ic('esq')}Passeios</button>`:'')+`<a class="marca" href="#">Adapt<span>Tour</span></a>`;if(volta)$('volta').onclick=()=>{location.hash=''}};
 
  const faq=k=>{const p=passeios[k],v=valor(k);return [
-  ['Quanto custa?',p.porCarro?`${rs(v.preco)} por buggy. Cabem até ${p.lugares} pessoas. Com ${p.lugares}, fica ${rs(v.preco/p.lugares)} para cada um.`:`${rs(v.preco)} por pessoa.`],
   ['Como eu pago?',`Para reservar, você paga ${rs(v.sinal)} ${nota(p)} no Pix. O resto você paga no fim do passeio, direto com o condutor. Sem o Pix, o dia não fica reservado.`],
   ['Posso cancelar?','Pode. Avisando até 24 horas antes, devolvemos o valor da reserva.'],
   ['E se chover?','A gente muda o dia sem custo. Se não der, devolvemos o valor da reserva.'],
-  ['As fotos já estão no preço?','Sim. A gente tira fotos com celular em todas as paradas.'],
-  ['As fotos do site são as minhas?','Não. As imagens do site são exemplos, e algumas foram feitas com drone. As suas fotos são feitas com celular.'],
-  ['Quanto tempo dura?',`Cerca de ${p.duracao}.`],
-  ['Onde a gente se encontra?',p.embarque?`Na ${p.encontro}. O embarque é na ${p.embarque}. O mapa está mais acima.`:`No ${p.encontro}. O mapa está mais acima.`]
+  ['As fotos estão no preço?','Sim. A gente tira fotos com celular em todas as paradas. As imagens deste site são só exemplos, e algumas foram feitas com drone.']
  ]};
 
  function inicio(){
   topo(false);
   $('tela').innerHTML=`<div class="view">
-   <div class="ola"><h1>Passeios de lancha e buggy em Maragogi</h1><p>A gente tira suas fotos em todas as paradas. <b>Reserve em 1 minuto</b> pelo WhatsApp.</p></div>
+   <div class="ola"><h1>Passeios de lancha e buggy em Maragogi</h1><p>Escolha o passeio e reserve em 1 minuto.</p></div>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
@@ -316,7 +312,7 @@ body.compra .fab{display:none}
       <div class="pe"><span class="ver">Ver e reservar ${ic('dir')}</span></div>
      </div>
     </a>
-    <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Piscinas naturais só com maré baixa. Veja o melhor dia.</span>${ic('dir')}</a>
+    <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja o melhor dia para as piscinas</span>${ic('dir')}</a>
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
  }
@@ -349,14 +345,12 @@ body.compra .fab{display:none}
     ${v.q?`<div class="promo-box"><b>Promoção · ${v.q.condicao}</b><span>${rs(v.q.preco)} ${nota(p)}. Válida até ${new Date(v.q.ate).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</span></div>`:''}
     <div class="fatos">
      <span>${ic('rel')}${p.duracao}</span>
-     <span>${ic('pin')}${p.paradas.length} paradas</span>
      <span>${ic('cam')}Fotos inclusas</span>
     </div>
 
     <div class="bloco"><h2>Paradas</h2>
      <ol class="paradas">${p.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
-     <div class="nota">${ic('cam')}<span><b>Fotos inclusas</b> em todas as paradas, feitas com celular.</span></div>
-     ${p.mare?`<a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Piscinas naturais só com maré baixa</span>${ic('dir')}</a>`:''}
+     ${p.mare?`<a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja o melhor dia para as piscinas</span>${ic('dir')}</a>`:''}
     </div>
 
     <div class="bloco"><h2>Ponto de encontro</h2>
@@ -366,11 +360,11 @@ body.compra .fab{display:none}
 
     <form class="bloco reserva" id="reserva" onsubmit="return false">
      <h2>Reserve em 1 minuto</h2>
-     <p class="sub">Responda 5 perguntas. A gente confirma tudo no WhatsApp.</p>
+     <p class="sub">Responda 5 perguntas e envie pelo WhatsApp.</p>
      <label class="cmp"><b>1. Qual dia?</b><input type="date" id="f-data" min="${hoje()}" required></label>
      <label class="cmp"><b>2. Manhã ou tarde?</b>
       <select id="f-hora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option></select>
-      <small>O horário exato a gente confirma com você.</small></label>
+      <small>A gente confirma o horário com você.</small></label>
      <div class="cmp"><b>3. Quantas pessoas?</b>
       <small>Cabem até ${p.lugares} pessoas ${p.porCarro?'no':'na'} ${p.veiculo[0]}.</small>
       ${step('f-ad','Adultos',1,2)}
@@ -450,20 +444,18 @@ body.compra .fab{display:none}
    <div class="cont">
     <h1>${COMBO.nome}</h1>
     <p class="local">Dois passeios. Pode ser no mesmo dia ou em dias diferentes.</p>
-    <div class="fatos"><span>${ic('rel')}2h30 cada</span><span>${ic('pin')}${L.paradas.length+B.paradas.length} paradas</span><span>${ic('cam')}Fotos inclusas</span></div>
+    <div class="fatos"><span>${ic('rel')}2h30 cada</span><span>${ic('cam')}Fotos inclusas</span></div>
 
     <div class="bloco"><h2>Quantas pessoas?</h2>
      <div class="pacotes" id="pacotes">${COMBO.pacotes.map((c,i)=>`<label class="pac"><input type="radio" name="pac" value="${i}" ${i?'':'checked'}>
       <span><b>${c.nome}</b><small>Lancha + 1 buggy</small></span>
       <span class="vl"><b>${rs(c.preco)}</b><span class="lr"><s>${rs(c.separado)}</s><em>−${rs(c.separado-c.preco)}</em></span></span></label>`).join('')}</div>
-     <p class="obs">Separado, sairia: lancha ${rs(L.preco)} por pessoa + buggy ${rs(B.preco)}.</p>
     </div>
 
     <div class="bloco"><h2>Paradas</h2>
      <h3 class="sub3">Lancha</h3><ol class="paradas">${L.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
      <h3 class="sub3">Buggy</h3><ol class="paradas">${B.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
-     <div class="nota">${ic('cam')}<span><b>Fotos inclusas</b> em todas as paradas, feitas com celular.</span></div>
-     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Piscinas naturais só com maré baixa</span>${ic('dir')}</a>
+     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja o melhor dia para as piscinas</span>${ic('dir')}</a>
     </div>
 
     <div class="bloco"><h2>Pontos de encontro</h2>
@@ -473,12 +465,12 @@ body.compra .fab{display:none}
 
     <form class="bloco reserva" id="reserva" onsubmit="return false">
      <h2>Reserve em 1 minuto</h2>
-     <p class="sub">Responda 5 perguntas. A gente confirma tudo no WhatsApp.</p>
+     <p class="sub">Responda 5 perguntas e envie pelo WhatsApp.</p>
      <label class="cmp"><b>1. Dia da lancha</b><input type="date" id="f-data" min="${hoje()}" required></label>
      <label class="cmp"><b>2. Dia do buggy</b><input type="date" id="f-data2" min="${hoje()}"><small>Pode ser o mesmo dia.</small></label>
      <label class="cmp"><b>3. Manhã ou tarde?</b>
       <select id="f-hora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option></select>
-      <small>O horário exato a gente confirma com você.</small></label>
+      <small>A gente confirma o horário com você.</small></label>
      <label class="cmp"><b>4. Onde você está hospedado?</b><input type="text" id="f-onde" placeholder="Ex.: Pousada, hotel ou bairro" autocomplete="off"></label>
      <label class="cmp"><b>5. Seu telefone <i>(opcional)</i></b><input type="tel" id="f-tel" placeholder="(81) 99999-9999" inputmode="tel" autocomplete="tel"></label>
      <div class="total" id="f-total"></div>
@@ -488,7 +480,6 @@ body.compra .fab{display:none}
 
     <div class="bloco"><h2>Perguntas frequentes</h2>
      <div class="faq">${[
-      ['Por que o combo sai mais barato?','Porque você leva os dois passeios. O desconto vale sempre.'],
       ['Precisa ser no mesmo dia?','Não. Você escolhe o dia de cada um.'],
       ['Como eu pago?','Para reservar, você paga uma parte no Pix. O resto você paga no fim de cada passeio, direto com o condutor. Sem o Pix, o dia não fica reservado.'],
       ...faq('lancha').filter(([q])=>/fotos|cancelar|chover/i.test(q))
@@ -505,7 +496,7 @@ body.compra .fab{display:none}
    const c=pac();
    $('b-info').innerHTML=`<b>${rs(c.preco)}</b> <small style="display:inline">${c.nome.toLowerCase()}</small><small>Reserva com ${rs(c.sinal)} no Pix</small>`;
    $('f-total').innerHTML=`<div><span>Total · ${c.nome}</span><b>${rs(c.preco)}</b></div>
-    <small>Lancha + 1 buggy · você economiza ${rs(c.separado-c.preco)}</small>
+    <small>Você economiza ${rs(c.separado-c.preco)}</small>
     <div class="sn"><span>Para reservar, pague no Pix</span><b>${rs(c.sinal)}</b></div>
     <small>O resto você paga no fim de cada passeio, direto com o condutor.</small>`;
    const d1=$('f-data').value,d2=$('f-data2').value,ok=!!(d1&&d2);
@@ -537,7 +528,6 @@ body.compra .fab{display:none}
  $('rodape').innerHTML=`
   <div class="ctt">
    <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a>
-   <a href="#mare">${ic('onda')}Tábua de maré</a>
   </div>
   <p class="pw">Powered by <b>AdaptStudio</b></p>
   <p class="legal">${EMPRESA} · CNPJ ${CNPJ}</p>`;
