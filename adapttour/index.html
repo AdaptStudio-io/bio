@@ -122,6 +122,24 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .total .sn b{font-size:20px;color:var(--lar)}
 .total small{color:var(--suave);font-size:15px}
 .barra{transition:transform .25s}.barra.some{transform:translateY(110%)}
+.ft.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.pacs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+.pacs div{background:var(--card);border-radius:14px;padding:12px;display:grid;line-height:1.25}
+.pacs small{font-size:15px;color:var(--suave)}
+.pacs b{font:800 22px Archivo,sans-serif}
+.pacs s,.pac s{color:var(--suave);font-size:15px}
+.pacs em,.pac em{font-style:normal;color:#0a8a4a;font-weight:700;font-size:15px}
+.pacotes{display:grid;gap:12px}
+.pac{display:flex;align-items:center;gap:12px;border:2px solid var(--linha);border-radius:18px;padding:16px;cursor:pointer}
+.pac:has(input:checked){border-color:var(--lar);background:#fff7f0}
+.pac input{width:22px;height:22px;accent-color:var(--lar);flex:none;margin:0}
+.pac span{display:grid;line-height:1.3}
+.pac span b{font-size:18px}
+.pac small{color:var(--suave);font-size:15px}
+.pac .vl{margin-left:auto;text-align:right}
+.pac .vl b{font:800 22px Archivo,sans-serif}
+.obs{color:var(--suave);font-size:15px;margin:12px 0 0}
+.sub3{font-size:17px;margin:14px 0 4px;color:var(--suave)}
 .bt.grande{width:100%;height:58px;font-size:17px;background:#25D366}
 .bt.off{background:#c9ced2;pointer-events:auto}
 .falta{text-align:center;margin:10px 0 0;color:var(--suave);font-size:15px}
@@ -217,7 +235,7 @@ body.compra .fab{display:none}
   },
   buggy:{
    nome:'Passeio de buggy', curto:'Buggy', onde:'Litoral de Maragogi', duracao:'2h30',
-   preco:380, sinal:180, porCarro:true,
+   preco:380, sinal:180, porCarro:true, lugares:4,
    fotos:['b1','b2','b7','b4','b5','b3','b6'],
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'', encontro:'Zé do Chopp',
@@ -225,6 +243,15 @@ body.compra .fab{display:none}
   }
  };
  const ordem=['lancha','buggy'];
+
+ // Combo lancha + buggy: preço fixo por pacote. "separado" = soma dos preços normais.
+ const COMBO={
+  nome:'Combo lancha + buggy', fotos:['l1','b1','l2','b2'],
+  pacotes:[
+   {id:'casal',nome:'Casal',pessoas:2,preco:610,separado:680,sinal:230},
+   {id:'grupo',nome:'Grupo de 4',pessoas:4,preco:880,separado:980,sinal:320}
+  ]
+ };
 
  // Promoções pontuais, sempre presas a uma condição real. Somem sozinhas depois de "ate".
  // Ex.: lancha:{preco:120,sinal:30,condicao:'Saída das 14h',ate:'2026-12-22T23:59'}
@@ -243,8 +270,8 @@ body.compra .fab{display:none}
   ['As fotos do site são as que eu vou receber?','Não. As imagens deste site são ilustrativas, para mostrar como é o passeio, e algumas foram feitas com drone. No passeio, as suas fotos são feitas com celular, em todas as paradas.'],
   ['As fotos estão inclusas no preço?','Sim. As fotos com celular em todas as paradas já estão incluídas.'],
   ['Quanto tempo dura o passeio?',`Cerca de ${p.duracao}.`],
-  p.porCarro?['O valor é por pessoa ou por buggy?',`Por buggy: ${rs(v.preco)} o carro.`]:['O valor é por pessoa?',`Sim. ${rs(v.preco)} por pessoa.`],
-  ['Como funciona o pagamento?',`Só no Pix. Você paga ${rs(v.sinal)} de sinal ${nota(p)} para garantir a reserva e o restante no fim do passeio, direto com o condutor.`],
+  p.porCarro?['O valor é por pessoa ou por buggy?',`Por buggy: ${rs(v.preco)} o carro, que leva até ${p.lugares} pessoas. Com 4 pessoas, sai ${rs(v.preco/p.lugares)} por pessoa.`]:['O valor é por pessoa?',`Sim. ${rs(v.preco)} por pessoa.`],
+  ['Como funciona o pagamento?',`Só no Pix. O sinal de ${rs(v.sinal)} ${nota(p)} é pago no Pix na hora da reserva: sem ele a data não fica garantida. O restante você paga no fim do passeio, direto com o condutor.`],
   ['Posso cancelar?','Sim. Cancelando até 24 horas antes do passeio, devolvemos o sinal.'],
   ['E se chover?','A gente reagenda sem custo. Se não der para reagendar, por exemplo porque você volta para casa no dia seguinte, devolvemos o sinal.'],
   ['Onde é o ponto de encontro?',`${p.encontro}${p.embarque?', com embarque na '+p.embarque:''}. O link do mapa está logo acima.`]
@@ -258,11 +285,19 @@ body.compra .fab{display:none}
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
      <div class="corpo">
-      <div class="lin"><h2>${p.curto}</h2><div class="pr"><b>${rs(v.preco)}</b><small>${nota(p)}</small></div></div>
+      <div class="lin"><h2>${p.curto}</h2><div class="pr"><b>${rs(v.preco)}</b><small>${p.porCarro?`o carro · ${rs(v.preco/p.lugares)} por pessoa em ${p.lugares}`:nota(p)}</small></div></div>
       <p>${p.paradas.join(' · ')}</p>
       <div class="pe"><span class="ver">Ver passeio e reservar ${ic('dir')}</span></div>
      </div>
     </a>`}).join('')}
+    <a class="opcao combo" href="#combo">
+     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha" loading="lazy"><img src="f/b1.jpg" alt="Buggy" loading="lazy"><span class="tag">${ic('rel')}2 passeios</span></div>
+     <div class="corpo">
+      <div class="lin"><h2>Combo lancha + buggy</h2></div>
+      <div class="pacs">${COMBO.pacotes.map(c=>`<div><small>${c.nome}</small><b>${rs(c.preco)}</b><s>${rs(c.separado)} separado</s><em>Economize ${rs(c.separado-c.preco)}</em></div>`).join('')}</div>
+      <div class="pe"><span class="ver">Ver combo e reservar ${ic('dir')}</span></div>
+     </div>
+    </a>
     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja a maré antes de escolher o dia</span>${ic('dir')}</a>
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
@@ -321,7 +356,7 @@ body.compra .fab{display:none}
      <div class="cmp"><b>3. Quem vai</b>
       ${step('f-ad','Adultos',1,2)}
       ${step('f-cr','Crianças',0,0,'Valor confirmado no WhatsApp')}
-      ${p.porCarro?step('f-car','Buggies',1,1,`${rs(v.preco)} por buggy`):''}
+      ${p.porCarro?`<small>Cada buggy leva até ${p.lugares} pessoas.</small>`:''}
      </div>
      <label class="cmp"><b>4. Onde você está hospedado</b><input type="text" id="f-onde" placeholder="Ex.: Pousada, hotel ou bairro" autocomplete="off"></label>
      <label class="cmp"><b>5. Seu telefone <i>(opcional)</i></b><input type="tel" id="f-tel" placeholder="(81) 99999-9999" inputmode="tel" autocomplete="tel"></label>
@@ -344,12 +379,12 @@ body.compra .fab{display:none}
 
   const n=id=>$(id)?+$(id).value:0;
   const atualiza=()=>{
-   const ad=n('f-ad'),cr=n('f-cr'),car=p.porCarro?n('f-car'):0;
+   const ad=n('f-ad'),cr=n('f-cr'),car=p.porCarro?Math.ceil((ad+cr)/p.lugares):0;
    const qtd=p.porCarro?car:ad,total=qtd*v.preco,sinal=qtd*v.sinal;
    const data=$('f-data').value;
    $('f-total').innerHTML=`<div><span>Total</span><b>${rs(total)}</b></div>
-    <small>${p.porCarro?`${car} buggy${car>1?'s':''} × ${rs(v.preco)}`:`${ad} adulto${ad>1?'s':''} × ${rs(v.preco)}`}${!p.porCarro&&cr?' · crianças a confirmar':''}</small>
-    <div class="sn"><span>Sinal no Pix para reservar</span><b>${rs(sinal)}</b></div>
+    <small>${p.porCarro?`${car} ${car>1?'buggies':'buggy'} para ${ad+cr} pessoas × ${rs(v.preco)}`:`${ad} adulto${ad>1?'s':''} × ${rs(v.preco)}`}${!p.porCarro&&cr?' · crianças a confirmar':''}</small>
+    <div class="sn"><span>Sinal no Pix, pago na reserva</span><b>${rs(sinal)}</b></div>
     <small>O restante você paga no fim do passeio.</small>`;
    const ok=!!data;
    $('f-ir').classList.toggle('off',!ok);$('f-falta').hidden=ok;
@@ -367,7 +402,7 @@ body.compra .fab{display:none}
     onde?`*Hospedagem:* ${onde}`:'',
     tel?`*Telefone:* ${tel}`:'',
     `*Total:* ${rs(total)}${!p.porCarro&&cr?' (crianças a confirmar)':''}`,
-    `*Sinal no Pix:* ${rs(sinal)}`
+    `*Sinal no Pix (pago na reserva):* ${rs(sinal)}`
    ].filter((l,i)=>l!==''||i===1);
    $('f-ir').href=wa(linhas.join('\n'));
   };
@@ -381,9 +416,97 @@ body.compra .fab{display:none}
   if(pts){const ps=[...pts.children];const m=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);ps.forEach((e,j)=>e.classList.toggle('on',j===i))};t.addEventListener('scroll',m,{passive:true});m();}
  }
 
+ function combo(){
+  const L=passeios.lancha,B=passeios.buggy;
+  topo(true);
+  $('tela').innerHTML=`<div class="view">
+   <div class="capa"><div class="trilho" id="trilho">${COMBO.fotos.map((f,i)=>`<img src="f/${f}.jpg" alt="${COMBO.nome}" ${i?'loading="lazy"':''}>`).join('')}</div>
+    <span class="ilus">Imagens ilustrativas</span>
+    <div class="pontos" id="pontos">${COMBO.fotos.map(()=>'<i></i>').join('')}</div></div>
+   <div class="cont">
+    <h1>${COMBO.nome}</h1>
+    <p class="local">Litoral de Maragogi · dois passeios, no mesmo dia ou em dias diferentes</p>
+    <div class="fatos"><span>${ic('rel')}2h30 cada</span><span>${ic('pin')}${L.paradas.length+B.paradas.length} paradas</span><span>${ic('cam')}Fotos inclusas</span></div>
+
+    <div class="bloco"><h2>Escolha o pacote</h2>
+     <div class="pacotes" id="pacotes">${COMBO.pacotes.map((c,i)=>`<label class="pac"><input type="radio" name="pac" value="${i}" ${i?'':'checked'}>
+      <span><b>${c.nome}</b><small>${c.pessoas} pessoas · lancha + 1 buggy</small></span>
+      <span class="vl"><b>${rs(c.preco)}</b><s>${rs(c.separado)}</s><em>Economize ${rs(c.separado-c.preco)}</em></span></label>`).join('')}</div>
+     <p class="obs">O valor separado é a soma dos preços normais: lancha ${rs(L.preco)} por pessoa e buggy ${rs(B.preco)} o carro.</p>
+    </div>
+
+    <div class="bloco"><h2>Roteiro</h2>
+     <h3 class="sub3">Lancha</h3><ol class="paradas">${L.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
+     <h3 class="sub3">Buggy</h3><ol class="paradas">${B.paradas.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
+     <div class="nota">${ic('cam')}<span><b>Fotos inclusas</b> em todas as paradas, feitas com celular.</span></div>
+     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>As piscinas aparecem na maré baixa</span>${ic('dir')}</a>
+    </div>
+
+    <div class="bloco"><h2>Pontos de encontro</h2>
+     <div class="ponto"><b>Lancha: ${L.encontro}</b><span>Embarque na ${L.embarque}</span><a href="${L.mapa}" target="_blank" rel="noopener">${ic('pin')}Abrir no mapa</a></div>
+     <div class="ponto" style="margin-top:12px"><b>Buggy: ${B.encontro}</b><a href="${B.mapa}" target="_blank" rel="noopener">${ic('pin')}Abrir no mapa</a></div>
+    </div>
+
+    <form class="bloco reserva" id="reserva" onsubmit="return false">
+     <h2>Reserve em 1 minuto</h2>
+     <p class="sub">Preencha e a gente confirma tudo no WhatsApp.</p>
+     <label class="cmp"><b>1. Data da lancha</b><input type="date" id="f-data" min="${hoje()}" required></label>
+     <label class="cmp"><b>2. Data do buggy</b><input type="date" id="f-data2" min="${hoje()}"><small>Pode ser o mesmo dia.</small></label>
+     <label class="cmp"><b>3. Horário de preferência</b>
+      <select id="f-hora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option></select>
+      <small>O horário exato a gente confirma com você.</small></label>
+     <label class="cmp"><b>4. Onde você está hospedado</b><input type="text" id="f-onde" placeholder="Ex.: Pousada, hotel ou bairro" autocomplete="off"></label>
+     <label class="cmp"><b>5. Seu telefone <i>(opcional)</i></b><input type="tel" id="f-tel" placeholder="(81) 99999-9999" inputmode="tel" autocomplete="tel"></label>
+     <div class="total" id="f-total"></div>
+     <a class="bt grande" id="f-ir" target="_blank" rel="noopener">${ic('zap')}Reservar pelo WhatsApp</a>
+     <p class="falta" id="f-falta">Escolha as datas para continuar.</p>
+    </form>
+
+    <div class="bloco"><h2>Perguntas frequentes</h2>
+     <div class="faq">${[
+      ['Por que o combo sai mais barato?','Porque você leva os dois passeios juntos. O desconto é fixo e vale sempre para o combo.'],
+      ['Os passeios precisam ser no mesmo dia?','Não. Cada um dura cerca de 2h30, e você escolhe a data de cada um.'],
+      ['Como funciona o pagamento?','Só no Pix. O sinal é pago no Pix na hora da reserva: sem ele a data não fica garantida. O restante você paga no fim de cada passeio, direto com o condutor.'],
+      ...faq('lancha').filter(([q])=>/fotos|cancelar|chover/i.test(q))
+     ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+    </div>
+   </div></div>`;
+
+  const pac=()=>COMBO.pacotes[+document.querySelector('input[name=pac]:checked').value];
+  $('barra').innerHTML=`<div class="w"><div class="info" id="b-info"></div><button class="bt" id="ir-reserva" type="button">${ic('zap')}Reservar</button></div>`;
+  $('barra').hidden=false;document.body.classList.add('compra');
+  $('ir-reserva').onclick=()=>{$('reserva').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{if(!$('f-data').value)$('f-data').focus({preventScroll:true})},500)};
+  const fdt=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+  const atualiza=()=>{
+   const c=pac();
+   $('b-info').innerHTML=`<b>${rs(c.preco)}</b> <small style="display:inline">${c.nome.toLowerCase()}</small><small>Sinal ${rs(c.sinal)} no Pix</small>`;
+   $('f-total').innerHTML=`<div><span>Total · ${c.nome}</span><b>${rs(c.preco)}</b></div>
+    <small>${c.pessoas} pessoas · lancha + 1 buggy · você economiza ${rs(c.separado-c.preco)}</small>
+    <div class="sn"><span>Sinal no Pix, pago na reserva</span><b>${rs(c.sinal)}</b></div>
+    <small>O restante você paga no fim de cada passeio.</small>`;
+   const d1=$('f-data').value,d2=$('f-data2').value,ok=!!(d1&&d2);
+   $('f-ir').classList.toggle('off',!ok);$('f-falta').hidden=ok;
+   if(!ok){$('f-ir').removeAttribute('href');return}
+   const onde=$('f-onde').value.trim(),tel=$('f-tel').value.trim();
+   $('f-ir').href=wa(['Oi! Vim pelo site da AdaptTour e quero reservar:','',
+    `*Pacote:* ${COMBO.nome} · ${c.nome} (${c.pessoas} pessoas)`,
+    `*Lancha:* ${fdt(d1)}`,`*Buggy:* ${fdt(d2)}`,
+    `*Horário:* ${$('f-hora').value}`,
+    onde?`*Hospedagem:* ${onde}`:'',tel?`*Telefone:* ${tel}`:'',
+    `*Total:* ${rs(c.preco)}`,`*Sinal no Pix (pago na reserva):* ${rs(c.sinal)}`
+   ].filter((l,i)=>l!==''||i===1).join('\n'));
+  };
+  $('pacotes').addEventListener('change',atualiza);
+  $('reserva').addEventListener('input',atualiza);
+  $('f-ir').addEventListener('click',e=>{if($('f-ir').classList.contains('off')){e.preventDefault();($('f-data').value?$('f-data2'):$('f-data')).focus()}});
+  atualiza();
+  if('IntersectionObserver' in window){const ob=new IntersectionObserver(([e])=>$('barra').classList.toggle('some',e.isIntersecting),{threshold:.15});ob.observe($('reserva'))}
+  const t=$('trilho'),ps=[...$('pontos').children];const m=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);ps.forEach((e,j)=>e.classList.toggle('on',j===i))};t.addEventListener('scroll',m,{passive:true});m();
+ }
+
  function rota(){
   const k=location.hash.slice(1);
-  k==='mare'?mare():passeios[k]?passeio(k):inicio();
+  k==='mare'?mare():k==='combo'?combo():passeios[k]?passeio(k):inicio();
   scrollTo(0,0);
  }
 
