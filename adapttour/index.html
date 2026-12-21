@@ -43,9 +43,6 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .htx{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff}
 .htx h1{font-size:clamp(32px,9vw,40px)}
 .htx p{margin:6px 0 0;font-weight:600;opacity:.95}
-.som{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--lar);background:var(--card);display:grid;place-items:center;cursor:pointer}
-.som svg{width:19px;height:19px}
-.som.on{background:var(--lar);color:#fff}
 .ola{padding:20px 20px 8px}
 .ola h1{font-size:clamp(34px,10vw,44px)}
 .ola p{color:var(--suave);margin:10px 0 0;font-size:17px}
@@ -77,6 +74,8 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .pontos i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .25s}
 .pontos i.on{width:20px;background:#fff}
 .ilus{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.promo{position:absolute;right:12px;top:12px;background:#E0245E;color:#fff;font-weight:700;font-size:12.5px;padding:6px 10px;border-radius:99px}
+.promo-box{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#FFE9EF;color:#8A1538;display:grid;gap:2px;font-size:15px}
 .faq details{border-bottom:1px solid var(--linha)}
 .faq summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;font-weight:600;font-size:16px;position:relative}
 .faq summary::-webkit-details-marker{display:none}
@@ -140,7 +139,6 @@ body.compra .fab{display:none}
  <symbol id="i-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
  <symbol id="i-esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
- <symbol id="i-som" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
  <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
 </svg>
 
@@ -151,8 +149,6 @@ body.compra .fab{display:none}
 </div>
 <div class="barra" id="barra" hidden></div>
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
-<button class="som" id="som" aria-label="Tocar música de fundo" aria-pressed="false"><svg><use href="#i-som"/></svg></button>
-<audio id="musica" src="musica.mp3" loop preload="auto" autoplay></audio>
 
 <script>
 {
@@ -172,6 +168,7 @@ body.compra .fab{display:none}
    duracao:'2h30',
    preco:'R$150',
    precoNota:'por pessoa',
+   sinal:'R$60',
    fotos:['l1','l2','l3','l4','l5','l6'],
    paradas:['Piscinas naturais','Praia de Antunes','Caminho de Moisés'],
    embarque:'Praia de Barra Grande',
@@ -184,7 +181,8 @@ body.compra .fab{display:none}
    onde:'Litoral de Maragogi',
    duracao:'2h30',
    preco:'R$380',
-   precoNota:'por pessoa',
+   precoNota:'por buggy',
+   sinal:'R$180',
    fotos:['b1','b2','b7','b4','b5','b3','b6'],
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'',
@@ -194,41 +192,38 @@ body.compra .fab{display:none}
  };
  const ordem=['lancha','buggy'];
 
+ // Promoções pontuais: preencha para ativar. Some sozinha depois de "ate".
+ // Ex.: lancha:{preco:'R$120',sinal:'R$30',condicao:'Saída das 14h de hoje',ate:'2026-12-22T23:59'}
+ const promos={};
+ const promo=k=>{const q=promos[k];return q&&new Date()<new Date(q.ate)?q:null};
+ const valor=k=>{const p=passeios[k],q=promo(k);return{preco:q?q.preco:p.preco,sinal:q?q.sinal:p.sinal,q}};
+
  const $=id=>document.getElementById(id);
  const ic=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
  const foto=(p,i=0)=>p.fotos[i]?`<img src="f/${p.fotos[i]}.jpg" alt="${p.nome}" ${i?'loading="lazy"':''}>`:'';
  const zap=p=>wa(`Oi! Vim pelo site da AdaptTour e quero reservar o passeio de ${p.curto.toLowerCase()}.`);
 
 
- const faq=p=>[
+ const faq=k=>{const p={...passeios[k],...valor(k)};return [
   ['As fotos do site são as que eu vou receber?','Não. As imagens deste site são ilustrativas, para mostrar como é o passeio, e algumas foram feitas com drone. No passeio, as suas fotos são feitas com celular, em todas as paradas.'],
   ['As fotos estão inclusas no preço?','Sim. As fotos com celular em todas as paradas já estão incluídas.'],
   ['Quanto tempo dura o passeio?',`Cerca de ${p.duracao}.`],
-  ['O valor é por pessoa?',`Sim. ${p.preco} por pessoa.`],
+  [p.precoNota==='por buggy'?'O valor é por pessoa ou por buggy?':'O valor é por pessoa?',p.precoNota==='por buggy'?`O valor é por buggy: ${p.preco} o carro.`:`Sim. ${p.preco} por pessoa.`],
+  ['Como funciona o pagamento?',`Só no Pix. Você paga ${p.sinal} de sinal para garantir a reserva e o restante no fim do passeio, direto com o condutor.`],
+  ['Posso cancelar?','Sim. Cancelando até 24 horas antes do passeio, devolvemos o sinal.'],
+  ['E se chover?','A gente reagenda sem custo. Se não der para reagendar, por exemplo porque você volta para casa no dia seguinte, devolvemos o sinal.'],
   ['Onde é o ponto de encontro?',`${p.encontro}${p.embarque?', com embarque na '+p.embarque:''}. O link do mapa está logo acima.`]
- ];
-
- const mus=$('musica'),som=$('som');mus.volume=.35;mus.preload='auto';
- const marca=on=>{som.classList.toggle('on',on);som.setAttribute('aria-pressed',on)};
- let parou=false;
- const toca=()=>{if(parou||!mus.paused)return;mus.play().then(()=>marca(true)).catch(()=>{})};
- toca();
- const primeiro=e=>{if(e.target.closest&&e.target.closest('#som'))return;toca();if(!mus.paused||parou)['pointerdown','touchend','keydown'].forEach(t=>removeEventListener(t,primeiro,true))};
- ['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,primeiro,true));
- som.addEventListener('click',async()=>{
-  if(mus.paused){parou=false;try{await mus.play();marca(true)}catch(e){}}
-  else{parou=true;mus.pause();marca(false)}
- });
+ ]};
 
  function inicio(){
-  $('topo').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>`;$('topo').append(som);
+  $('topo').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>`;
   $('tela').innerHTML=`<div class="view">
    <div class="ola"><h1>Escolha seu passeio</h1><p>Lancha e buggy no litoral de Maragogi</p></div>
    <div class="lista">${ordem.map(k=>{const p=passeios[k];return `
     <a class="opcao" href="#${k}">
-     <div class="ft">${foto(p)}<span class="tag">${ic('rel')}${p.duracao}</span></div>
+     <div class="ft">${foto(p)}${promo(k)?`<span class="promo">Promoção · ${promo(k).condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span></div>
      <div class="corpo">
-      <div class="lin"><h2>${p.curto}</h2>${p.preco?`<div class="pr"><b>${p.preco}</b><small>por pessoa</small></div>`:''}</div>
+      <div class="lin"><h2>${p.curto}</h2>${p.preco?`<div class="pr"><b>${valor(k).preco}</b><small>${p.precoNota}</small></div>`:''}</div>
       <p>${p.paradas.join(' · ')}</p>
       <div class="pe"><span>${ic('cam')}Fotos inclusas</span><span class="ver">Ver passeio ${ic('dir')}</span></div>
      </div>
@@ -239,8 +234,8 @@ body.compra .fab{display:none}
  }
 
  function passeio(k){
-  const p=passeios[k];
-  $('topo').innerHTML=`<button class="voltar" id="volta">${ic('esq')}Passeios</button><a class="marca" href="#">Adapt<span>Tour</span></a>`;$('topo').append(som);
+  const p=passeios[k],v=valor(k);
+  $('topo').innerHTML=`<button class="voltar" id="volta">${ic('esq')}Passeios</button><a class="marca" href="#">Adapt<span>Tour</span></a>`;
   $('volta').onclick=()=>{location.hash='';};
   $('tela').innerHTML=`<div class="view">
    <div class="capa"><div class="trilho" id="trilho">${p.fotos.map((_,i)=>foto(p,i)).join('')}</div>
@@ -249,6 +244,7 @@ body.compra .fab{display:none}
    <div class="cont">
     <h1>${p.nome}</h1>
     <p class="local">${p.onde}</p>
+    ${v.q?`<div class="promo-box"><b>Promoção · ${v.q.condicao}</b><span>${v.q.preco} ${p.precoNota}. Válida até ${new Date(v.q.ate).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</span></div>`:''}
     <div class="fatos">
      <span>${ic('rel')}${p.duracao}</span>
      <span>${ic('pin')}${p.paradas.length} paradas</span>
@@ -265,13 +261,13 @@ body.compra .fab{display:none}
       <a href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Abrir no mapa</a></div>
     </div>
     <div class="bloco"><h2>Perguntas frequentes</h2>
-     <div class="faq">${faq(p).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+     <div class="faq">${faq(k).map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     </div>
    </div></div>`;
 
   const link=zap(p);
   $('barra').innerHTML=`<div class="w">
-    <div class="info">${p.preco?`<b>${p.preco}</b> <small style="display:inline">${p.precoNota}</small>`:`<small>Duração</small><b>${p.duracao}</b>`}</div>
+    <div class="info">${p.preco?`<b>${v.preco}</b> <small style="display:inline">${p.precoNota}</small><small>Sinal ${v.sinal} no Pix</small>`:`<small>Duração</small><b>${p.duracao}</b>`}</div>
     ${link?`<a class="bt" href="${link}" target="_blank" rel="noopener">${ic('zap')}Reservar</a>`:`<a class="bt" href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Como chegar</a>`}
    </div>`;
   $('barra').hidden=false;document.body.classList.add('compra');
