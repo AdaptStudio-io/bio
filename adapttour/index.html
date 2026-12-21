@@ -25,7 +25,7 @@ h1,h2{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em;line-
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
-.app{max-width:520px;margin:0 auto;min-height:100svh;padding-bottom:16px}
+.app{max-width:520px;margin:0 auto;min-height:100svh;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .foc:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--lar);outline-offset:3px}
 
@@ -113,6 +113,10 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .barra .info b{font-size:18px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:16px;background:var(--lar);color:#fff;font-weight:700;text-decoration:none;font-size:16px;border:0}
 .bt svg{width:20px;height:20px}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45),0 2px 6px rgba(0,0,0,.15);transition:transform .2s}
+.fab:active{transform:scale(.94)}
+.fab svg{width:32px;height:32px}
+body.compra .fab{display:none}
 .rodape{margin:36px 20px 0;padding:22px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--linha)}
 .ctt{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
 .ctt a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
@@ -144,6 +148,7 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
  <footer class="rodape" id="rodape"></footer>
 </div>
 <div class="barra" id="barra" hidden></div>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-zap"/></svg></a>
 <button class="som" id="som" aria-label="Tocar música de fundo" aria-pressed="false"><svg><use href="#i-som"/></svg></button>
 <audio id="musica" src="musica.mp3" loop preload="auto" autoplay></audio>
 
@@ -279,11 +284,11 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
  $('rodape').innerHTML=`
   <div class="ctt">
-   ${WHATS?`<a class="z" href="${WHATS}" target="_blank" rel="noopener">${ic('zap')}WhatsApp</a>`:''}
-   <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}Instagram</a>
+   <a href="https://instagram.com/${INSTA}" target="_blank" rel="noopener">${ic('ig')}@${INSTA}</a>
   </div>
   <p class="legal">AdaptTour é uma marca da<br>${EMPRESA}<br>CNPJ ${CNPJ}</p>`;
 
+ $('fab').href=WHATS;if(!WHATS)$('fab').hidden=true;
  addEventListener('hashchange',rota);
  rota();
 }
