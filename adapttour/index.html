@@ -122,6 +122,15 @@ body.compra .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .total .sn b{font-size:20px;color:var(--lar)}
 .total small{color:var(--suave);font-size:15px}
 .barra{transition:transform .25s}.barra.some{transform:translateY(110%)}
+.selo{position:absolute;right:12px;top:12px;background:var(--lar);color:#fff;font-weight:800;font-size:15px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(255,122,0,.35)}
+.combo .corpo p{margin:6px 0 8px}
+.dprec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.dprec small{color:var(--suave);font-size:15px;width:100%}
+.dprec b{font:800 30px Archivo,sans-serif}
+.dprec s{color:var(--suave);font-size:17px}
+.dprec span{color:var(--suave);font-size:15px}
+.pac .lr{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.pac .lr em{background:#e6f6ec;color:#0a7a40;border-radius:99px;padding:2px 8px;font-size:14px}
 .ft.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .pacs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
 .pacs div{background:var(--card);border-radius:14px;padding:12px;display:grid;line-height:1.25}
@@ -299,10 +308,11 @@ body.compra .fab{display:none}
      </div>
     </a>`}).join('')}
     <a class="opcao combo" href="#combo">
-     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha"${pos('l1')} loading="lazy"><img src="f/b1.jpg" alt="Buggy"${pos('b1')} loading="lazy"><span class="tag">${ic('rel')}2 passeios</span></div>
+     <div class="ft duo"><img src="f/l1.jpg" alt="Lancha"${pos('l1')} loading="lazy"><img src="f/b1.jpg" alt="Buggy"${pos('b1')} loading="lazy"><span class="tag">${ic('rel')}2 passeios</span><span class="selo">Economize até ${rs(Math.max(...COMBO.pacotes.map(c=>c.separado-c.preco)))}</span></div>
      <div class="corpo">
-      <div class="lin"><h2>Combo lancha + buggy</h2></div>
-      <div class="pacs">${COMBO.pacotes.map(c=>`<div><small>${c.nome}</small><b>${rs(c.preco)}</b><s>${rs(c.separado)}</s><em>Economize ${rs(c.separado-c.preco)}</em></div>`).join('')}</div>
+      <h2>Combo lancha + buggy</h2>
+      <p>Os dois passeios juntos, por menos.</p>
+      <div class="dprec">${(c=>`<small>a partir de</small><b>${rs(c.preco)}</b><s>${rs(c.separado)}</s><span>${c.nome}</span>`)(COMBO.pacotes[0])}</div>
       <div class="pe"><span class="ver">Ver e reservar ${ic('dir')}</span></div>
      </div>
     </a>
@@ -445,7 +455,7 @@ body.compra .fab{display:none}
     <div class="bloco"><h2>Quantas pessoas?</h2>
      <div class="pacotes" id="pacotes">${COMBO.pacotes.map((c,i)=>`<label class="pac"><input type="radio" name="pac" value="${i}" ${i?'':'checked'}>
       <span><b>${c.nome}</b><small>Lancha + 1 buggy</small></span>
-      <span class="vl"><b>${rs(c.preco)}</b><s>${rs(c.separado)}</s><em>Economize ${rs(c.separado-c.preco)}</em></span></label>`).join('')}</div>
+      <span class="vl"><b>${rs(c.preco)}</b><span class="lr"><s>${rs(c.separado)}</s><em>−${rs(c.separado-c.preco)}</em></span></span></label>`).join('')}</div>
      <p class="obs">Separado, sairia: lancha ${rs(L.preco)} por pessoa + buggy ${rs(B.preco)}.</p>
     </div>
 
