@@ -13,11 +13,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FF8400">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--lar:#FF7A00;--ink:#14181b;--suave:#5f6b70;--linha:#eceff1;--fundo:#ffffff;--card:#f4f6f6;--mar:#0B4F5C;--turq:#19B5B0;--agua:#E4F6F5;--areia:#FFF4E3;--sol:#FFC94A}
+:root{--lar:#FF8400;--ink:#14181b;--suave:#5f6b70;--linha:#eceff1;--fundo:#ffffff;--card:#f4f6f6;--mar:#FF8400;--agua:#FFF4E8;--areia:#FFF4E8;--tinta:#B35C00}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--fundo);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,19 @@ button{font:inherit;color:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
 .app main{flex:1}
 body.compra .rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-body.home .topo{background:rgba(255,244,227,.94)}
+.capa-home{position:relative;height:min(76svh,620px);margin:-60px 0 0;overflow:hidden;border-radius:0 0 30px 30px;background:#0d3b45}
+.capa-home img{width:100%;height:100%;object-fit:cover}
+.capa-home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,30,38,.45) 0,rgba(4,30,38,0) 22%,rgba(4,30,38,0) 45%,rgba(4,30,38,.78) 100%)}
+.capa-home .ctx{position:absolute;left:22px;right:22px;bottom:30px;z-index:1;color:#fff}
+.capa-home h1{font-size:clamp(38px,11vw,50px);line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.capa-home p{margin:12px 0 20px;font-size:18px;font-weight:600;opacity:.95}
+.bt-capa{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.bt-capa svg{width:18px;height:18px;color:var(--lar)}
+body.home .topo{background:transparent;backdrop-filter:none;transition:background .25s}
+body.home .topo .marca{color:#fff;transition:color .25s}
+body.home .topo.solido{background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+body.home .topo.solido .marca{color:var(--ink)}
+.lista{padding-top:24px}
 .foc:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--lar);outline-offset:3px}
 
 /* topo */
@@ -47,7 +59,6 @@ body.home .topo{background:rgba(255,244,227,.94)}
 .htx p{margin:6px 0 0;font-weight:600;opacity:.95}
 .ola{padding:20px 20px 34px;margin:0 0 -14px;background:linear-gradient(180deg,var(--areia),#fff8ee);position:relative}
 .ola::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 12c50-14 100-14 150 0s100 14 150 0 75-10 100-4v14H0z' fill='%23fff'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.ola h1 span{color:var(--mar)}
 .ola h1{font-size:clamp(34px,10vw,44px)}
 .ola p{color:var(--suave);margin:10px 0 0;font-size:17px}
 .lista{display:grid;gap:16px;padding:20px}
@@ -91,7 +102,7 @@ body.home .topo{background:rgba(255,244,227,.94)}
 .local{color:var(--suave);margin:6px 0 0;font-size:17px}
 .tag2{left:auto;right:12px}
 .pe{justify-content:flex-start}
-.mare-link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:#e8f7f8;color:#0b5560;text-decoration:none;margin-top:16px}
+.mare-link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--agua);color:var(--tinta);text-decoration:none;margin-top:16px}
 .mare-link>svg{width:26px;height:26px;flex:none}
 .mare-link>svg:last-child{width:18px;height:18px;margin-left:auto}
 .mare-link span{display:grid;font-size:16px}
@@ -100,7 +111,7 @@ body.home .topo{background:rgba(255,244,227,.94)}
 .intro{font-size:17px;color:#4a5257;margin:12px 0 0}
 .mares{display:grid;gap:12px;margin-top:22px}
 .mares a{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid var(--linha);border-radius:18px;text-decoration:none;font-size:16px;color:var(--suave)}
-.mares a>svg{width:26px;height:26px;color:#0a9bab;flex:none}
+.mares a>svg{width:26px;height:26px;color:var(--lar);flex:none}
 .mares a>svg:last-child{width:18px;height:18px;margin-left:auto;color:var(--lar)}
 .mares span{display:grid}.mares b{color:var(--ink);font-size:18px}
 .nota a{color:inherit}
@@ -126,7 +137,7 @@ body.home .topo{background:rgba(255,244,227,.94)}
 .total .sn b{font-size:20px;color:var(--lar)}
 .total small{color:var(--suave);font-size:15px}
 .barra{transition:transform .25s}.barra.some{transform:translateY(110%)}
-.selo{position:absolute;right:12px;top:12px;background:var(--lar);color:#fff;font-weight:800;font-size:15px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(255,122,0,.35)}
+.selo{position:absolute;right:12px;top:12px;background:var(--lar);color:#fff;font-weight:800;font-size:15px;padding:7px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(255,132,0,.35)}
 .combo .corpo p{margin:6px 0 8px}
 .dprec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
 .dprec small{color:var(--suave);font-size:15px;width:100%}
@@ -136,10 +147,10 @@ body.home .topo{background:rgba(255,244,227,.94)}
 .pac .lr{display:flex;align-items:center;gap:6px;justify-content:flex-end}
 .pac .lr em{background:#e6f6ec;color:#0a7a40;border-radius:99px;padding:2px 8px;font-size:14px}
 .faixa{margin:36px -20px -40px;padding:28px 20px 70px;background:var(--agua)}
-.faixa h2{color:var(--mar)}
-.faixa .faq details{border-color:rgba(11,79,92,.12)}
+.faixa h2{color:var(--ink)}
+.faixa .faq details{border-color:rgba(179,92,0,.14)}
 .faq p b{color:var(--ink)}
-.cap{display:flex;align-items:center;gap:6px;margin:-6px 0 12px!important;color:var(--mar)!important;font-weight:600}
+.cap{display:flex;align-items:center;gap:6px;margin:-6px 0 12px!important;color:var(--tinta)!important;font-weight:600}
 .cap svg{width:18px;height:18px}
 .barra .info small[style]{margin-left:2px;font-size:15px}
 .ft.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
@@ -200,14 +211,14 @@ body.home .topo{background:rgba(255,244,227,.94)}
 .fab svg{width:32px;height:32px}
 body.compra .fab{display:none}
 .rodape{margin:0;padding:34px 20px calc(100px + env(safe-area-inset-bottom));margin-top:40px;background:var(--mar);color:#fff;position:relative}
-.rodape::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 10c50 14 100 14 150 0s100-14 150 0 75 10 100 4V22H0z' fill='%230B4F5C'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.rodape::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 10c50 14 100 14 150 0s100-14 150 0 75 10 100 4V22H0z' fill='%23FF8400'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .ctt{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
 .ctt a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
 .ctt a.z{background:#25D366;color:#fff}
 .ctt svg{width:19px;height:19px}
-.pw{margin:20px 0 0;text-align:center;font-size:14px;color:rgba(255,255,255,.75)}
+.pw{margin:20px 0 0;text-align:center;font-size:14px;color:#fff}
 .pw b{color:#fff;font-weight:700}
-.legal{margin:4px auto 0;max-width:300px;text-align:center;color:rgba(255,255,255,.6);font-size:13px;line-height:1.55;text-wrap:balance}
+.legal{margin:4px auto 0;max-width:300px;text-align:center;color:rgba(255,255,255,.9);font-size:13px;line-height:1.55;text-wrap:balance}
 
 .view{animation:entra .28s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -308,7 +319,9 @@ body.compra .fab{display:none}
  function inicio(){
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
-   <div class="ola"><h1>Passeios de lancha e buggy em <span>Maragogi</span></h1><p>Escolha o passeio e reserve em 1 minuto.</p></div>
+   <section class="capa-home"><img src="f/l6.jpg" alt="Lancha nas piscinas naturais de Maragogi" style="object-position:50% 60%">
+    <div class="ctx"><h1>Lancha e buggy em Maragogi</h1><p>Piscinas naturais, praias e fotos inclusas.</p>
+     <a class="bt-capa" href="#" id="ver-passeios">Ver passeios ${ic('dir')}</a></div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
@@ -331,7 +344,9 @@ body.compra .fab{display:none}
     <a class="mare-link" href="#mare">${ic('onda')}<span><b>Tábua de maré</b>Veja o melhor dia para as piscinas</span>${ic('dir')}</a>
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
+  $('ver-passeios').onclick=e=>{e.preventDefault();document.querySelector('.lista').scrollIntoView({behavior:'smooth'})};
  }
+ addEventListener('scroll',()=>$('topo').classList.toggle('solido',scrollY>40),{passive:true});
 
  function mare(){
   topo(true);
