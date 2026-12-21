@@ -123,9 +123,9 @@ button{font:inherit;color:inherit}
   lancha:{
    nome:'Lancha compartilhada',
    curto:'Lancha',
-   onde:'Maragogi',
+   onde:'Litoral de Maragogi',
    duracao:'2h30',
-   preco:'R$120',
+   preco:'R$150',
    precoNota:'por pessoa',
    fotos:['l1','l2','l3','l4','l5','l6'],
    paradas:['Piscinas naturais','Praia de Antunes','Caminho de Moisés'],
@@ -138,8 +138,8 @@ button{font:inherit;color:inherit}
    curto:'Buggy',
    onde:'Litoral de Maragogi',
    duracao:'2h30',
-   preco:'',
-   precoNota:'',
+   preco:'R$380',
+   precoNota:'por pessoa',
    fotos:['b1','b2','b7','b4','b5','b3','b6'],
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'',
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit}
  function inicio(){
   $('topo').innerHTML=`<a class="marca" href="#">Adapt<span>Tour</span></a>`;
   $('tela').innerHTML=`<div class="view">
-   <div class="ola"><h1>Escolha seu passeio</h1><p>Maragogi e Porto de Galinhas</p></div>
+   <div class="ola"><h1>Escolha seu passeio</h1><p>Litoral de Maragogi</p></div>
    <div class="lista">${ordem.map(k=>{const p=passeios[k];return `
     <a class="opcao" href="#${k}">
      ${foto(p)}
@@ -197,7 +197,7 @@ button{font:inherit;color:inherit}
 
   const link=zap(p);
   $('barra').innerHTML=`<div class="w">
-    <div class="info">${p.preco?`<small>A partir de</small><b>${p.preco}</b> <small style="display:inline">${p.precoNota}</small>`:`<small>Duração</small><b>${p.duracao}</b>`}</div>
+    <div class="info">${p.preco?`<b>${p.preco}</b> <small style="display:inline">${p.precoNota}</small>`:`<small>Duração</small><b>${p.duracao}</b>`}</div>
     ${link?`<a class="bt" href="${link}" target="_blank" rel="noopener">${ic('zap')}Reservar</a>`:`<a class="bt" href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Como chegar</a>`}
    </div>`;
   $('barra').hidden=false;
