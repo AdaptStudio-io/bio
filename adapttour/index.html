@@ -41,12 +41,8 @@ body.compra .rodape{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .barras i.feito::after{transform:none}
 .barras i.on::after{animation:enche 4.5s linear forwards}
 @keyframes enche{to{transform:none}}
-.legenda{position:absolute;left:20px;bottom:32px;z-index:2;display:inline-flex;gap:6px;align-items:center;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.95);font-size:16px;font-weight:600;color:var(--ink)}
-.legenda b{color:var(--lar)}
 @media(prefers-reduced-motion:reduce){.capa-home>img{transition:none}.barras{display:none}}
 body.home:not(.passou) .fab{opacity:0;pointer-events:none}
-.legenda{position:absolute;left:16px;bottom:16px;z-index:2;display:inline-flex;gap:6px;align-items:center;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.95);font-size:16px;font-weight:600;color:var(--ink)}
-.legenda b{color:var(--lar)}
 @media(prefers-reduced-motion:reduce){.moldura>img{transition:none}.barras{display:none}}
 .bt-capa{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
 .bt-capa svg{width:18px;height:18px;color:var(--lar)}
@@ -297,7 +293,7 @@ body.compra .fab{display:none}
  };
  const ordem=['lancha','buggy'];
  // Fotos que alternam na capa: [arquivo, enquadramento]
- const CAPA=[['l4',1.32,'Lancha','Piscinas naturais'],['b4',1.1,'Buggy','Praias de Maragogi'],['l3',1.28,'Lancha','Passeio de 2h30'],['b5',1,'Buggy','Até 4 pessoas'],['b3',1.12,'Buggy','Praia de Antunes']];
+ const CAPA=[['l4',1.32],['b4',1.1],['l3',1.28],['b5',1],['l1',1.15],['b6',1],['l6',1.35],['b3',1.12],['b1',1.32],['b7',1.08]];
  let capaTimer;
 
  // Combo lancha + buggy: preço fixo por pacote. "separado" = soma dos preços normais.
@@ -337,8 +333,7 @@ body.compra .fab{display:none}
  function inicio(){
   topo(false);document.body.classList.add('home');
   $('tela').innerHTML=`<div class="view">
-   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Lancha e buggy<br>em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div>
-    <span class="legenda" id="legenda"><b>${CAPA[0][2]}</b>${CAPA[0][3]}</span><div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
+   <section class="capa-home">${CAPA.map(([f,z],i)=>`<img src="f/${f}.jpg" alt="" style="transform:scale(${z})"${i?' decoding="async"':' class="on"'}>`).join('')}<div class="ctx"><h1>Lancha e buggy<br>em Maragogi</h1><p>Reserve em apenas 1 minuto.</p></div><div class="barras">${CAPA.map((c,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div></section>
    <div class="lista">${ordem.map(k=>{const p=passeios[k],v=valor(k);return `
     <a class="opcao" href="#${k}">
      <div class="ft">${foto(p)}${v.q?`<span class="promo">Promoção · ${v.q.condicao}</span>`:''}<span class="tag">${ic('rel')}${p.duracao}</span><span class="tag tag2">${ic('cam')}Fotos inclusas</span></div>
@@ -362,7 +357,7 @@ body.compra .fab{display:none}
    </div></div>`;
   $('barra').hidden=true;document.body.classList.remove('compra');
   clearInterval(capaTimer);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;capaTimer=setInterval(()=>{const im=document.querySelectorAll('.capa-home img'),br=document.querySelectorAll('.barras i');if(!im.length)return clearInterval(capaTimer);im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');br.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('feito',j<i)});void br[i].offsetWidth;br[i].classList.add('on');const lg=$('legenda');if(lg)lg.innerHTML=`<b>${CAPA[i][2]}</b>${CAPA[i][3]}`},4500)}
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;capaTimer=setInterval(()=>{const im=document.querySelectorAll('.capa-home img'),br=document.querySelectorAll('.barras i');if(!im.length)return clearInterval(capaTimer);im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');br.forEach((b,j)=>{b.classList.remove('on');b.classList.toggle('feito',j<i)});void br[i].offsetWidth;br[i].classList.add('on')},4500)}
  }
  addEventListener('scroll',()=>{$('topo').classList.toggle('solido',scrollY>40);document.body.classList.toggle('passou',scrollY>innerHeight*.5)},{passive:true});
 
