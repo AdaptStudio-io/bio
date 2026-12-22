@@ -9,17 +9,17 @@
 <meta property="og:description" content="Lancha e buggy em Maragogi. Fotos inclusas. Reserve em 1 minuto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adaptstudio-io.github.io/bio/adapttour/">
-<meta property="og:image" content="https://adaptstudio-io.github.io/bio/adapttour/og.jpg?v=2">
+<meta property="og:image" content="https://adaptstudio-io.github.io/bio/adapttour/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3A78C2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FFA203' d='M0 16a16 16 0 0 1 32 0z'/%3E%3Cpath fill='%230578A6' d='M0 16c4 0 4 2 8 2s4-2 8-2 4 2 8 2 4-2 8-2a16 16 0 0 1-32 0z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#4AA3BD">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23E5802F' d='M0 16a16 16 0 0 1 32 0z'/%3E%3Cpath fill='%23247882' d='M0 16c4 0 4 2 8 2s4-2 8-2 4 2 8 2 4-2 8-2a16 16 0 0 1-32 0z'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/mare.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="c/l4.webp" as="image">
-<link rel="preload" href="c/l4-m.webp" as="image">
-<link rel="stylesheet" href="estilo.css?v=1">
-<style>:root{--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8' fill='none' stroke='%231BAFBF' stroke-width='1.6'%3E%3Cpath d='M0 4c9 0 9-3 18-3s9 6 18 6 9-6 18-6 9 3 18 3'/%3E%3C/svg%3E")}</style>
+<link rel="preload" href="c/l4.webp?v=2" as="image">
+<link rel="preload" href="c/l4-m.webp?v=2" as="image">
+<link rel="stylesheet" href="estilo.css?v=2">
+<style>:root{--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8' fill='none' stroke='%2345A5AB' stroke-width='1.6'%3E%3Cpath d='M0 4c9 0 9-3 18-3s9 6 18 6 9-6 18-6 9 3 18 3'/%3E%3C/svg%3E")}</style>
 </head>
 <body>
 
@@ -39,9 +39,10 @@
 <main id="tela"></main>
 <footer class="rodape" id="rodape"></footer>
 <div class="barra" id="barra" hidden></div>
+<a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></a>
 
-<script src="letras.js?v=1"></script>
-<script src="cena.js?v=1"></script>
+<script src="letras.js?v=2"></script>
+<script src="cena.js?v=2"></script>
 <script>
 {
  /* ===== DADOS ===== */
@@ -69,7 +70,7 @@
   buggy:{
    nome:'Passeio de buggy', onde:'Litoral de Maragogi', duracao:'2h30',
    preco:380, sinal:180, porCarro:true, lugares:4, veiculo:'no buggy',
-   fotos:['b1','b4','b7','b5','b3','b6'],
+   fotos:['b6','b2','b4','b7','b5','b3','b1'],
    resumo:'Quatro praias: Burgalhau, Antunes, Xaréu e Bruna. Cabem até 4 pessoas.',
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'', encontro:'Zé do Chopp',
@@ -89,7 +90,7 @@
  const promos={};
 
  // Cenas. n: arquivo em c/, hz: altura da linha do horizonte na foto, z: zoom, x: centro.
- const CAPA=[{n:'l4',hz:.4935,z:1.64,x:.49,v:'lancha'},{n:'b4',hz:.523,z:1.13,x:.49,v:'buggy'},{n:'l3',hz:.508,z:1.13,x:.49,v:'lancha'},{n:'b5',hz:.518,z:1.13,x:.47,v:'buggy'}];
+ const CAPA=[{n:'l4',hz:.4935,z:1.64,x:.49,v:'lancha'},{n:'b4',hz:.523,z:1.13,x:.49,v:'buggy'},{n:'l3',hz:.508,z:1.13,x:.49,v:'lancha'}];
 
  /* ===== UTILIDADES ===== */
  const $=id=>document.getElementById(id);
@@ -106,13 +107,13 @@
  const status=()=>`<p class="ativo${aberto()?'':' fora'}"><b></b>${aberto()?`Atendendo agora, até as ${FECHA}h`:`Atendimento das ${ABRE}h às ${FECHA}h`}</p>`;
  // Enquadramento de cada foto na galeria (posição do assunto: x% y%).
  const FOCO={combo:'50% 64%',l1:'50% 88%',l2:'50% 62%',l3:'50% 92%',l4:'50% 100%',l5:'50% 62%',l6:'50% 90%',b1:'50% 92%',b2:'50% 39%',b3:'50% 88%',b4:'50% 84%',b5:'50% 78%',b6:'50% 80%',b7:'50% 86%'};
- const img=(f,alt,i)=>`<img src="g/${f}.webp" alt="${alt}" style="object-position:${FOCO[f]}"${i?' loading="lazy"':''}>`;
+ const img=(f,alt,i)=>`<img src="g/${f}.webp?v=2" alt="${alt}" style="object-position:${FOCO[f]}"${i?' loading="lazy"':''}>`;
  const linhaMare=(t,s,href='#mare',fora,i='onda')=>`<a class="linha-mare" href="${href}"${fora?' target="_blank" rel="noopener"':''}>${ic(i)}<span><b>${t}</b><small>${s}</small></span>${ic('dir')}</a>`;
 
  let cenas=[];
  const cena=(id,o)=>{const c=$(id);c&&cenas.push(new Cena(c,o))};
  const limpa=()=>{cenas.forEach(c=>c.fim());cenas=[]};
- const topo=volta=>{$('topo').innerHTML=(volta?`<button class="voltar" id="volta">${ic('esq')}Passeios</button>`:'')+'<a class="marca" href="#">AdaptTour</a>'+`<a class="fala" href="${WHATS}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${ic('zap')}</a>`;if(volta)$('volta').onclick=()=>{location.hash=''}};
+ const topo=volta=>{$('topo').innerHTML=(volta?`<button class="voltar" id="volta">${ic('esq')}Passeios</button>`:'')+'<a class="marca" href="#">AdaptTour</a>';if(volta)$('volta').onclick=()=>{location.hash=''}};
  const barra=h=>{$('barra').innerHTML=h||'';$('barra').hidden=!h;$('barra').classList.remove('some');document.body.classList.toggle('compra',!!h)};
 
  /* ===== INÍCIO ===== */
@@ -141,17 +142,17 @@
       <p class="frase">Faça os dois e economize até<span class="vh"> ${rs(Math.max(...COMBO.pacotes.map(c=>c.separado-c.preco)))}</span></p></div>
      <div class="info"><h2>Lancha + buggy</h2>
       <div class="opcoes">${COMBO.pacotes.map(c=>`<div><span>${c.nome}</span><s>${rs(c.separado)}</s><b>${rs(c.preco)}</b></div>`).join('')}</div>
-      <span class="bt escuro grande">Reservar o combo</span></div>
+      <span class="bt claro grande">Reservar o combo</span></div>
     </a>
     <div class="atalhos">${linhaMare('Tábua de maré','Veja o melhor dia para as piscinas')}
     ${linhaMare('Ficou na dúvida?','Fale com a gente no WhatsApp',WHATS,1,'zap')}</div>
    </div></div>`;
   const largo=W=>Math.min(W-32,900);
-  cena('c-capa',{fotos:CAPA,letra:LETRA.maragogi,linha:(W,H)=>Math.round(H*.512),largura:largo,troca:5200,topo:.12,aoTrocar:(i,sobe)=>{
+  cena('c-capa',{fotos:CAPA,letra:LETRA.maragogi,linha:(W,H)=>Math.round(H*.512),largura:largo,troca:5200,topo:.1,aoTrocar:(i,sobe)=>{
    const r=$('rot');if(!r)return;setTimeout(()=>{r.classList.add('sai');setTimeout(()=>{r.innerHTML=letras(CAPA[i].v);r.classList.remove('sai')},400)},sobe>0?1250:500)}});
-  cena('c-lancha',{fotos:[{n:'l1',hz:.302,z:1,x:.5}],letra:LETRA.lancha,linha:(W,H)=>H*.325,largura:(W,H)=>Math.min(W-44,H*.7),intro:'rola',topo:.12});
-  cena('c-buggy',{fotos:[{n:'b2',hz:.518,z:1.1,x:.59}],letra:LETRA.buggy,linha:(W,H)=>H*.525,largura:(W,H)=>Math.min(W-40,H*.9),intro:'rola',topo:.1});
-  cena('c-combo',{fotos:[{n:'combo',hz:.487,z:1,x:.5}],letra:LETRA.cem,linha:(W,H)=>H*.487,largura:W=>W-56,intro:'rola',topo:0});
+  cena('c-lancha',{fotos:[{n:'l1',hz:.3674,z:1.28,x:1}],letra:LETRA.lancha,linha:(W,H)=>H*.406,largura:W=>W*.887,intro:'rola',topo:.1});
+  cena('c-buggy',{fotos:[{n:'b6',hz:.7329,z:1.02,x:.5}],letra:LETRA.buggy,linha:(W,H)=>H*.749,base:(W,H)=>-H*.409,largura:W=>W*.887,intro:'rola',topo:.05});
+  cena('c-combo',{fotos:[{n:'combo',hz:.5102,z:1,x:.5}],letra:LETRA.cem,linha:(W,H)=>H*.5102,base:(W,H)=>-H*.095,largura:W=>W*.846,intro:'rola',topo:0});
  }
 
  /* ===== MARÉ ===== */
@@ -318,14 +319,14 @@
  }
 
  /* ===== ROTAS E RODAPÉ ===== */
- let casaY=0,emCasa=false;
+ let casaY=0,emCasa=false,vigia;
  function rota(){
   if(emCasa)casaY=scrollY;
   limpa();
   const k=location.hash.slice(1),casa=emCasa=!(k==='mare'||k==='combo'||passeios[k]);
   document.body.classList.toggle('home',casa);document.body.classList.toggle('interna',!casa);
   k==='mare'?mare():k==='combo'?combo():passeios[k]?passeio(k):inicio();
- scrollTo(0,casa?casaY:0);
+ scrollTo(0,casa?casaY:0);cuida();
  }
  $('rodape').innerHTML=`<a class="marca" href="#">AdaptTour</a>
   <p class="lema">Trabalhamos com os melhores passeios de Maragogi e Porto de Galinhas.</p>
@@ -333,6 +334,11 @@
   <p class="rd-h">Nosso horário de atendimento <b>${ABRE}h às ${FECHA}h</b></p>
   <nav class="rd-links" aria-label="Passeios"><a href="#lancha">Lancha</a><a href="#buggy">Buggy</a></nav>
   <div class="rd-fim"><p>© ${new Date().getFullYear()} AdaptTour. Powered by AdaptStudio</p><p>${EMPRESA}<br>CNPJ ${CNPJ}</p></div>`;
+ $('zap').href=WHATS;
+ const cuida=()=>{vigia&&vigia.disconnect();const em=new Set(),baixo=document.body.classList.contains('compra')?176:96;
+  vigia=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?em.add(e.target):em.delete(e.target));$('zap').classList.toggle('fora',em.size>0)},{rootMargin:`-${Math.max(0,innerHeight-baixo)}px 0px 0px 0px`});
+  document.querySelectorAll('.info .bt,.combo .info,.pac,.reserva,.rodape,.linha-mare').forEach(x=>vigia.observe(x))};
+ addEventListener('resize',cuida);
  history.scrollRestoration='manual';
  addEventListener('hashchange',rota);
  rota();
