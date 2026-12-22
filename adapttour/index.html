@@ -9,16 +9,16 @@
 <meta property="og:description" content="Lancha e buggy em Maragogi. Fotos inclusas. Reserve em 1 minuto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adaptstudio-io.github.io/bio/adapttour/">
-<meta property="og:image" content="https://adaptstudio-io.github.io/bio/adapttour/og.jpg?v=3">
+<meta property="og:image" content="https://adaptstudio-io.github.io/bio/adapttour/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4AA3BD">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23E5802F' d='M0 16a16 16 0 0 1 32 0z'/%3E%3Cpath fill='%23247882' d='M0 16c4 0 4 2 8 2s4-2 8-2 4 2 8 2 4-2 8-2a16 16 0 0 1-32 0z'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/mare.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="c/l4.webp?v=2" as="image">
-<link rel="preload" href="c/l4-m.webp?v=2" as="image">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="preload" href="c/l4.webp?v=3" as="image">
+<link rel="preload" href="c/l4-m.webp?v=3" as="image">
+<link rel="stylesheet" href="estilo.css?v=3">
 <style>:root{--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8' fill='none' stroke='%2345A5AB' stroke-width='1.6'%3E%3Cpath d='M0 4c9 0 9-3 18-3s9 6 18 6 9-6 18-6 9 3 18 3'/%3E%3C/svg%3E")}</style>
 </head>
 <body>
@@ -39,10 +39,9 @@
 <main id="tela"></main>
 <footer class="rodape" id="rodape"></footer>
 <div class="barra" id="barra" hidden></div>
-<a class="zap" id="zap" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></a>
 
-<script src="letras.js?v=2"></script>
-<script src="cena.js?v=2"></script>
+<script src="letras.js?v=3"></script>
+<script src="cena.js?v=3"></script>
 <script>
 {
  /* ===== DADOS ===== */
@@ -107,7 +106,7 @@
  const status=()=>`<p class="ativo${aberto()?'':' fora'}"><b></b>${aberto()?`Atendendo agora, até as ${FECHA}h`:`Atendimento das ${ABRE}h às ${FECHA}h`}</p>`;
  // Enquadramento de cada foto na galeria (posição do assunto: x% y%).
  const FOCO={combo:'50% 64%',l1:'50% 88%',l2:'50% 62%',l3:'50% 92%',l4:'50% 100%',l5:'50% 62%',l6:'50% 90%',b1:'50% 92%',b2:'50% 39%',b3:'50% 88%',b4:'50% 84%',b5:'50% 78%',b6:'50% 80%',b7:'50% 86%'};
- const img=(f,alt,i)=>`<img src="g/${f}.webp?v=2" alt="${alt}" style="object-position:${FOCO[f]}"${i?' loading="lazy"':''}>`;
+ const img=(f,alt,i)=>`<img src="g/${f}.webp?v=3" alt="${alt}" style="object-position:${FOCO[f]}"${i?' loading="lazy"':''}>`;
  const linhaMare=(t,s,href='#mare',fora,i='onda')=>`<a class="linha-mare" href="${href}"${fora?' target="_blank" rel="noopener"':''}>${ic(i)}<span><b>${t}</b><small>${s}</small></span>${ic('dir')}</a>`;
 
  let cenas=[];
@@ -134,12 +133,13 @@
     <p class="frase" aria-hidden="true">Passeios de <span class="rot" id="rot">${letras(CAPA[0].v)}</span> em</p>
    </section>
    <div class="lista">
-    <div class="chamada"><p class="mare">Reserve em apenas 1 minuto</p>${status()}</div>
+    <div class="chamada"><p class="mare">Reserve em apenas 1 minuto</p>${status()}<a class="bt vazado" href="${WHATS}" target="_blank" rel="noopener">${ic('zap')}Falar no WhatsApp</a></div>
     ${cartaz('lancha')}
     ${cartaz('buggy')}
     <a class="cartaz combo" href="#combo">
      <div class="cena"><canvas id="c-combo" aria-hidden="true"></canvas>
-      <p class="frase">Faça os dois e economize até<span class="vh"> ${rs(Math.max(...COMBO.pacotes.map(c=>c.separado-c.preco)))}</span></p></div>
+      <p class="frase">Faça os dois e economize até<span class="vh"> ${rs(Math.max(...COMBO.pacotes.map(c=>c.separado-c.preco)))}</span></p>
+      <svg class="risco" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M4 148C180 128 420 92 640 58 780 36 900 18 990 6c8-1 9 11 2 13C880 44 760 66 640 88 420 126 190 154 10 166c-10 1-14-16-6-18z"/></svg></div>
      <div class="info"><h2>Lancha + buggy</h2>
       <div class="opcoes">${COMBO.pacotes.map(c=>`<div><span>${c.nome}</span><s>${rs(c.separado)}</s><b>${rs(c.preco)}</b></div>`).join('')}</div>
       <span class="bt claro grande">Reservar o combo</span></div>
@@ -150,8 +150,8 @@
   const largo=W=>Math.min(W-32,900);
   cena('c-capa',{fotos:CAPA,letra:LETRA.maragogi,linha:(W,H)=>Math.round(H*.512),largura:largo,troca:5200,topo:.1,aoTrocar:(i,sobe)=>{
    const r=$('rot');if(!r)return;setTimeout(()=>{r.classList.add('sai');setTimeout(()=>{r.innerHTML=letras(CAPA[i].v);r.classList.remove('sai')},400)},sobe>0?1250:500)}});
-  cena('c-lancha',{fotos:[{n:'l1',hz:.3674,z:1.28,x:1}],letra:LETRA.lancha,linha:(W,H)=>H*.406,largura:W=>W*.887,intro:'rola',topo:.1});
-  cena('c-buggy',{fotos:[{n:'b6',hz:.7329,z:1.02,x:.5}],letra:LETRA.buggy,linha:(W,H)=>H*.749,base:(W,H)=>-H*.409,largura:W=>W*.887,intro:'rola',topo:.05});
+  cena('c-lancha',{fotos:[{n:'l1',hz:.3659,z:1.28,x:1}],letra:LETRA.lancha,linha:(W,H)=>H*.406,largura:W=>W*.887,intro:'rola',topo:.1});
+  cena('c-buggy',{fotos:[{n:'b6',hz:.7324,z:1.02,x:.5}],letra:LETRA.buggy,linha:(W,H)=>H*.749,base:(W,H)=>-H*.409,largura:W=>W*.887,intro:'rola',topo:.05});
   cena('c-combo',{fotos:[{n:'combo',hz:.5102,z:1,x:.5}],letra:LETRA.cem,linha:(W,H)=>H*.5102,base:(W,H)=>-H*.095,largura:W=>W*.846,intro:'rola',topo:0});
  }
 
@@ -176,7 +176,7 @@
  const ligaGaleria=()=>{const t=$('trilho'),ps=[...$('pontos').children],m=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);ps.forEach((e,j)=>e.classList.toggle('on',j===i))};t.addEventListener('scroll',m,{passive:true});m()};
  const lista=a=>`<ol class="paradas">${a.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>`;
  const ponto=(p,rot='')=>`<div class="ponto"><b>${rot}${p.encontro}</b>${p.embarque?`<span>Embarque na ${p.embarque}</span>`:''}<a href="${p.mapa}" target="_blank" rel="noopener">${ic('pin')}Abrir no mapa</a></div>`;
- const perguntas=a=>`<div class="bloco"><h2>Perguntas frequentes</h2><div class="faq">${a.map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div></div>`;
+ const perguntas=a=>`<div class="bloco"><h2>Perguntas frequentes</h2><div class="faq">${a.map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join('')}</div>${linhaMare('Ficou na dúvida?','Fale com a gente no WhatsApp',WHATS,1,'zap')}</div>`;
  const step=(id,rot,min,val,dica='')=>`<div class="stp"><span><b>${rot}</b>${dica?`<small>${dica}</small>`:''}</span>
    <div class="ctl"><button type="button" data-s="${id}" data-d="-1" aria-label="Menos ${rot}">−</button><output id="${id}" data-min="${min}">${val}</output><button type="button" data-s="${id}" data-d="1" aria-label="Mais ${rot}">+</button></div></div>`;
  const campoHora=n=>`<label class="cmp"><b>${n}. Manhã ou tarde?</b><select id="f-hora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option></select><small>A gente confirma o horário com você.</small></label>`;
@@ -319,14 +319,14 @@
  }
 
  /* ===== ROTAS E RODAPÉ ===== */
- let casaY=0,emCasa=false,vigia;
+ let casaY=0,emCasa=false;
  function rota(){
   if(emCasa)casaY=scrollY;
   limpa();
   const k=location.hash.slice(1),casa=emCasa=!(k==='mare'||k==='combo'||passeios[k]);
   document.body.classList.toggle('home',casa);document.body.classList.toggle('interna',!casa);
   k==='mare'?mare():k==='combo'?combo():passeios[k]?passeio(k):inicio();
- scrollTo(0,casa?casaY:0);cuida();
+ scrollTo(0,casa?casaY:0);
  }
  $('rodape').innerHTML=`<a class="marca" href="#">AdaptTour</a>
   <p class="lema">Trabalhamos com os melhores passeios de Maragogi e Porto de Galinhas.</p>
@@ -334,11 +334,6 @@
   <p class="rd-h">Nosso horário de atendimento <b>${ABRE}h às ${FECHA}h</b></p>
   <nav class="rd-links" aria-label="Passeios"><a href="#lancha">Lancha</a><a href="#buggy">Buggy</a></nav>
   <div class="rd-fim"><p>© ${new Date().getFullYear()} AdaptTour. Powered by AdaptStudio</p><p>${EMPRESA}<br>CNPJ ${CNPJ}</p></div>`;
- $('zap').href=WHATS;
- const cuida=()=>{vigia&&vigia.disconnect();const em=new Set(),baixo=document.body.classList.contains('compra')?176:96;
-  vigia=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?em.add(e.target):em.delete(e.target));$('zap').classList.toggle('fora',em.size>0)},{rootMargin:`-${Math.max(0,innerHeight-baixo)}px 0px 0px 0px`});
-  document.querySelectorAll('.info .bt,.combo .info,.pac,.reserva,.rodape,.linha-mare').forEach(x=>vigia.observe(x))};
- addEventListener('resize',cuida);
  history.scrollRestoration='manual';
  addEventListener('hashchange',rota);
  rota();
