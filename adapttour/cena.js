@@ -67,17 +67,17 @@ const Cena=(()=>{
    if(this.o.fotos.length>1)this.pega(1)}
   /* sem WebGL: foto parada com o letreiro por cima */
   plano(){if(this.fixo)return;const o=this.o,f=o.fotos[0],L=o.letra,p=this.cv.parentElement,W=p.clientWidth,H=p.clientHeight,hz=o.linha(W,H)+(o.base?o.base(W,H):0),lw=o.largura(W,H),s=lw/L.w;this.fixo=true;
-   p.insertAdjacentHTML('afterbegin',`<img class="plano" src="c/${f.n}.webp?v=2" alt="" style="object-position:50% ${Math.round(f.hz*100)}%"><svg class="plano" viewBox="0 0 ${W} ${H}"><path fill="#FFF8EB" transform="translate(${(W-lw)/2} ${hz}) scale(${s})" d="${L.d}"/></svg>`);
-   p.style.setProperty('--tl',hz-L.cap*s+'px')}
+   p.insertAdjacentHTML('afterbegin',`<img class="plano" src="c/${f.n}.webp?v=3" alt="" style="object-position:50% ${Math.round(f.hz*100)}%"><svg class="plano" viewBox="0 0 ${W} ${H}"><path fill="#FFF8EB" transform="translate(${(W-lw)/2} ${hz}) scale(${s})" d="${L.d}"/></svg>`);
+   p.style.setProperty('--tl',hz-L.cap*s+'px');p.style.setProperty('--al',L.cap*s+'px');p.classList.add('chegou')}
   tex(src,u){const gl=this.gl,t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+7);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
    gl.texImage2D(gl.TEXTURE_2D,0,u?gl.LUMINANCE:gl.RGB,u?gl.LUMINANCE:gl.RGB,gl.UNSIGNED_BYTE,src);
    [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));return t}
   async pega(i){const f=this.o.fotos[i];if(this.tx[f.n])return this.tx[f.n];
-   const [a,m]=await Promise.all([carrega(`c/${f.n}.webp?v=2`),carrega(`c/${f.n}-m.webp?v=2`)]);if(!this.gl||this.morto)return;
+   const [a,m]=await Promise.all([carrega(`c/${f.n}.webp?v=3`),carrega(`c/${f.n}-m.webp?v=3`)]);if(!this.gl||this.morto)return;
    return this.tx[f.n]={a:this.tex(a),m:this.tex(m,1),r:a.naturalWidth/a.naturalHeight}}
   mede(){const W=this.cv.clientWidth,H=this.cv.clientHeight;if(!W||!H||!this.gl||(W===this.W&&H===this.H))return;
-   this.W=W;this.H=H;const d=this.d=Math.min(devicePixelRatio||1,this.o.dpr||2.5);this.cv.width=Math.round(W*d);this.cv.height=Math.round(H*d);
-   const L=this.o.letra;this.hz=Math.round(this.o.linha(W,H));const base=this.hz+Math.round(this.o.base?this.o.base(W,H):0);this.lw=this.o.largura(W,H);this.s=this.lw/L.w;this.alt=L.cap*this.s;this.sobe=this.alt*1.18+this.hz-base;this.cv.parentElement.style.setProperty('--tl',base-this.alt+'px');
+   this.W=W;this.H=H;const d=this.d=Math.min(devicePixelRatio||1,this.o.dpr||3);this.cv.width=Math.round(W*d);this.cv.height=Math.round(H*d);
+   const L=this.o.letra;this.hz=Math.round(this.o.linha(W,H));const base=this.hz+Math.round(this.o.base?this.o.base(W,H):0);this.lw=this.o.largura(W,H);this.s=this.lw/L.w;this.alt=L.cap*this.s;this.sobe=this.alt*1.18+this.hz-base;this.cv.parentElement.style.setProperty('--tl',base-this.alt+'px');this.cv.parentElement.style.setProperty('--al',this.alt+'px');
    const c=document.createElement('canvas');c.width=this.cv.width;c.height=this.cv.height;const x=c.getContext('2d');
    x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fff';x.setTransform(d*this.s,0,0,d*this.s,d*(W-this.lw)/2,d*base);x.fill(new Path2D(L.d));
    if(this.tT)this.gl.deleteTexture(this.tT);this.tT=this.tex(c,1);this.pinta()}
@@ -94,8 +94,8 @@ const Cena=(()=>{
    gl.uniform1f(u.tide,this.tide);gl.uniform1f(u.dir,this.dir);gl.uniform1f(u.vivo,1);gl.uniform1f(u.cauda,Math.max(40,o.letra.desc*this.s));gl.uniform1f(u.topo,o.topo??.2);
    gl.drawArrays(gl.TRIANGLES,0,3)}
   passo(ms){const o=this.o,q=ms-this.t0;
-   if(calmo)this.rise=0;
-   else if(o.intro==='rola'){const b=this.cv.getBoundingClientRect(),v=innerHeight,k=Math.max(0,Math.min(1,(v*.98-(b.top+this.hz))/(v*.42)));this.alvo=1-sai(k);this.rise+=(this.alvo-this.rise)*.16;if(Math.abs(this.alvo-this.rise)<.0005)this.rise=this.alvo}
+   if(calmo){this.rise=0;this.cv.parentElement.classList.add('chegou')}
+   else if(o.intro==='rola'){const b=this.cv.getBoundingClientRect(),v=innerHeight,k=Math.max(0,Math.min(1,(v*.98-(b.top+this.hz))/(v*.42)));this.alvo=1-sai(k);this.rise+=(this.alvo-this.rise)*.16;if(Math.abs(this.alvo-this.rise)<.0005)this.rise=this.alvo;const pe=this.cv.parentElement;if(this.rise<.02)pe.classList.add('chegou');else if(this.rise>.6)pe.classList.remove('chegou')}
    else if(o.intro==='mare')this.rise=.36-.34*Math.cos(q/1000*.55);
    else this.rise=1-sai(Math.min(1,Math.max(0,(q-250)/2600)));
    if(o.fotos.length>1&&!calmo){
@@ -104,7 +104,8 @@ const Cena=(()=>{
      if(k===1){this.i=this.j;this.dir=0;this.prox=ms+o.troca}}}}
   roda(){if(this.raf||this.morto)return;const f=ms=>{this.raf=0;if(this.morto||!this.ve||!this.gl)return;if(this.pronto){this.folego(ms);this.passo(ms);this.pinta(ms);if(calmo)return}this.raf=requestAnimationFrame(f)};this.raf=requestAnimationFrame(f)}
   /* aparelho lento: desenha com menos pixels em vez de travar */
-  folego(ms){const d=ms-(this.ant||ms);this.ant=ms;if(d<=0||d>250||this.leve||window.CENA_FIXA)return;this.n=(this.n||0)+1;this.som=(this.som||0)+d;
-   if(this.n===45){if(this.som/45>40){this.leve=true;this.o.dpr=1.4;this.W=0;this.mede()}this.n=this.som=0}}
+  folego(ms){const d=ms-(this.ant||ms);this.ant=ms;if(d<=0||d>250||this.leve||window.CENA_FIXA||ms-this.t0<2500||this.dir)return;this.n=(this.n||0)+1;this.som=(this.som||0)+d;
+   if(this.n===60){this.lento=this.som/60>42?(this.lento||0)+1:0;this.n=this.som=0;
+    if(this.lento===2){this.lento=0;const p=this.d;this.o.dpr=p>2.2?2.2:1.8;this.leve=p<=2.2;this.W=0;this.mede()}}}
   fim(){this.morto=true;cancelAnimationFrame(this.raf);this.io.disconnect();this.ro.disconnect();const g=this.gl;g&&g.getExtension('WEBGL_lose_context')?.loseContext();this.gl=null}
  }})();
