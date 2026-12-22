@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AdaptTour | Passeios em Maragogi</title>
-<meta name="description" content="Passeios de lancha e buggy em Maragogi. Fotos inclusas. Reserve em 1 minuto pelo WhatsApp.">
-<meta property="og:title" content="AdaptTour | Passeios em Maragogi">
-<meta property="og:description" content="Lancha e buggy em Maragogi. Fotos inclusas. Reserve em 1 minuto.">
+<title>AdaptTour | Passeios em Maragogi, o Caribe brasileiro</title>
+<meta name="description" content="Viva o Caribe brasileiro: piscinas naturais, bancos de areia e praias de Maragogi, de lancha e de buggy. Fotos inclusas. Reserve em 1 minuto.">
+<meta property="og:title" content="AdaptTour | Viva o Caribe brasileiro em Maragogi">
+<meta property="og:description" content="Piscinas naturais, bancos de areia e praias, de lancha e de buggy. Fotos inclusas. Reserve em 1 minuto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adaptstudio-io.github.io/bio/adapttour/">
-<meta property="og:image" content="https://adaptstudio-io.github.io/bio/adapttour/og.jpg?v=4">
+<meta property="og:image" content="https://adaptstudio-io.github.io/bio/adapttour/og-8.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@
 <footer class="rodape" id="rodape"></footer>
 <div class="barra" id="barra" hidden></div>
 
-<script src="letras.js?v=6"></script>
+<script src="letras-8.js"></script>
 <script src="cena-7.js"></script>
 <script src="rota-7.js"></script>
 <script>
@@ -59,19 +59,19 @@
  // porCarro: o valor é por buggy, não por pessoa. sinal = valor pago no Pix na reserva.
  const passeios={
   lancha:{
-   nome:'Lancha compartilhada', onde:'Litoral de Maragogi', duracao:'2h30',
-   preco:150, sinal:60, porCarro:false, lugares:8, veiculo:'na lancha',
+   nome:'Lancha compartilhada', titulo:'Nosso Caribe de lancha', chama:'De lancha pelo nosso', gigante:'Caribe', duracao:'2h30',
+   preco:150, sinal:60, porCarro:false, lugares:8, veiculo:'na lancha', grupo:'Lancha compartilhada, até 8 pessoas',
    fotos:['l1','l2','l3','l4','l5','l6'],
-   resumo:'Três paradas: piscinas naturais, Caminho de Moisés e Praia de Antunes.',
+   resumo:'Banho nas piscinas naturais, Caminho de Moisés e Praia de Antunes.',
    paradas:['Piscinas naturais','Caminho de Moisés','Praia de Antunes'],
    embarque:'Praia de Barra Grande', encontro:'Rua da Marina',
    mapa:'https://maps.google.com/?q=-8.984592,-35.190475', mare:true
   },
   buggy:{
-   nome:'Passeio de buggy', onde:'Litoral de Maragogi', duracao:'2h30',
-   preco:380, sinal:180, porCarro:true, lugares:4, veiculo:'no buggy',
+   nome:'Passeio de buggy', titulo:'Quatro praias de buggy', chama:'De buggy por quatro', gigante:'praias', duracao:'2h30',
+   preco:380, sinal:180, porCarro:true, lugares:4, veiculo:'no buggy', grupo:'Um buggy só seu, para até 4 pessoas',
    fotos:['b6','b2','b4','b7','b5','b3','b1'],
-   resumo:'Quatro praias: Burgalhau, Antunes, Xaréu e Bruna. Cabem até 4 pessoas.',
+   resumo:'Burgalhau, Antunes, Xaréu e Bruna no mesmo passeio, para até 4 pessoas.',
    paradas:['Burgalhau','Praia de Antunes','Praia de Xaréu','Praia da Bruna'],
    embarque:'', encontro:'Zé do Chopp',
    mapa:'https://maps.google.com/?q=-8.988880,-35.200573'
@@ -90,7 +90,7 @@
  const promos={};
 
  // Cenas. n: arquivo em c/, hz: altura da linha do horizonte na foto, z: zoom, x: centro.
- const CAPA=[{n:'l4',hz:.4935,z:1.64,x:.49,v:'lancha'},{n:'b4',hz:.523,z:1.13,x:.49,v:'buggy'},{n:'l3',hz:.508,z:1.13,x:.49,v:'lancha'}];
+ const CAPA=[{n:'l4',hz:.4935,z:1.64,x:.49,v:'o Caribe brasileiro em'},{n:'b4',hz:.523,z:1.13,x:.49,v:'as praias de'},{n:'l3',hz:.508,z:1.13,x:.49,v:'as piscinas naturais de'}];
 
  /* ===== UTILIDADES ===== */
  const $=id=>document.getElementById(id);
@@ -102,7 +102,7 @@
  const rs=n=>'R$'+n.toLocaleString('pt-BR');
  const nota=p=>p.porCarro?'por buggy':'por pessoa';
  const hoje=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
- const letras=w=>[...w].map((c,i)=>`<i style="animation-delay:${(i*.05).toFixed(2)}s">${c}</i>`).join('');
+ const letras=w=>[...w].map((c,i)=>`<i style="animation-delay:${(i*.05).toFixed(2)}s">${c===' '?'&nbsp;':c}</i>`).join('');
  const aberto=()=>{const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'America/Recife'}).format(new Date());return h>=ABRE&&h<FECHA};
  const status=()=>`<p class="ativo${aberto()?'':' fora'}"><b></b>${aberto()?`Atendendo agora, até as ${FECHA}h`:`Atendimento das ${ABRE}h às ${FECHA}h`}</p>`;
  // Enquadramento de cada foto na galeria (posição do assunto: x% y%).
@@ -121,7 +121,7 @@
   topo(false);barra();
   const cartaz=k=>{const p=passeios[k],v=valor(k);return `
    <a class="cartaz ${k}" href="#${k}">
-    <div class="cena"><canvas id="c-${k}" aria-hidden="true"></canvas><h2 class="vh">${p.nome}</h2>
+    <div class="cena"><canvas id="c-${k}" aria-hidden="true"></canvas><h2 class="vh">${p.titulo}, ${p.nome.toLowerCase()}</h2><p class="frase" aria-hidden="true">${p.chama}</p>
      <div class="pilulas"><span class="pilula">${ic('rel')}${p.duracao}</span><span class="pilula">${ic('cam')}Fotos inclusas</span></div></div>
     <div class="info">
      <div class="lin"><div class="preco"><b>${rs(v.preco)}</b><small>${nota(p).replace(' ','<br>')}</small></div><span class="bt">Reservar</span></div>
@@ -130,8 +130,8 @@
    </a>`};
   $('tela').innerHTML=`<div class="view">
    <section class="cena capa"><canvas id="c-capa" aria-hidden="true"></canvas>
-    <h1 class="vh">Passeios em Maragogi</h1>
-    <p class="frase" aria-hidden="true">Passeios de <span class="rot" id="rot">${letras(CAPA[0].v)}</span> em</p>
+    <h1 class="vh">Passeios em Maragogi, o Caribe brasileiro</h1>
+    <p class="frase" aria-hidden="true">Viva <span class="rot" id="rot">${letras(CAPA[0].v)}</span></p>
    </section>
    <div class="lista">
     <div class="chamada"><p class="mare">Reserve em apenas 1 minuto</p>${status()}<a class="bt vazado" href="${WHATS}" target="_blank" rel="noopener">${ic('zap')}Falar no WhatsApp</a></div>
@@ -151,8 +151,8 @@
   const largo=W=>Math.min(W-32,900);
   cena('c-capa',{fotos:CAPA,letra:LETRA.maragogi,linha:(W,H)=>Math.round(H*.512),largura:largo,troca:5200,topo:.1,aoTrocar:(i,sobe)=>{
    const r=$('rot');if(!r)return;setTimeout(()=>{r.classList.add('sai');setTimeout(()=>{r.innerHTML=letras(CAPA[i].v);r.classList.remove('sai')},400)},sobe>0?1250:500)}});
-  cena('c-lancha',{fotos:[{n:'l1',hz:.3659,z:1.28,x:1}],letra:LETRA.lancha,linha:(W,H)=>H*.406,largura:W=>W*.887,intro:'rola',topo:.1});
-  cena('c-buggy',{fotos:[{n:'b6',hz:.7324,z:1.02,x:.5}],letra:LETRA.buggy,linha:(W,H)=>H*.749,base:(W,H)=>-H*.409,largura:W=>W*.887,intro:'rola',topo:.05});
+  cena('c-lancha',{fotos:[{n:'l1',hz:.3659,z:1.28,x:1}],letra:LETRA.caribe,linha:(W,H)=>H*.406,largura:W=>W*.887,intro:'rola',topo:.1});
+  cena('c-buggy',{fotos:[{n:'b6',hz:.7324,z:1.02,x:.5}],letra:LETRA.praias,linha:(W,H)=>H*.749,base:(W,H)=>-H*.409,largura:W=>W*.887,intro:'rola',topo:.05});
   cena('c-combo',{fotos:[{n:'combo',hz:.5102,z:1,x:.5}],letra:LETRA.cem,linha:(W,H)=>H*.5102,base:(W,H)=>-H*.095,largura:W=>W*.846,intro:'rola',topo:0});
  }
 
@@ -176,7 +176,7 @@
    <div class="pontos" id="pontos" aria-hidden="true">${fs.map(()=>'<i></i>').join('')}</div></div>`;
  const ligaGaleria=()=>{const t=$('trilho'),ps=[...$('pontos').children],m=()=>{const i=Math.round(t.scrollLeft/t.clientWidth);ps.forEach((e,j)=>e.classList.toggle('on',j===i))};t.addEventListener('scroll',m,{passive:true});m()};
  // página aberta há tempo: ao voltar para ela, recarrega se saiu versão nova
- const VERSAO=7;document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetch('./?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VERSAO=(\d+)/);if(m&&+m[1]>VERSAO)location.reload()}).catch(()=>{})});
+ const VERSAO=8;document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetch('./?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const VERSAO=(\d+)/);if(m&&+m[1]>VERSAO)location.reload()}).catch(()=>{})});
  const duasLinhas=t=>t.replace(/^(\S+(?: d[ae])?) (?=\S+$)/,'$1<br>').replace(/^Caminho de<br>/,'Caminho<br>de ');
  const trajeto=(k,extra)=>trajetoHTML(k,(k==='combo'?[passeios.lancha,passeios.buggy]:[passeios[k]]).map(p=>({saida:p.encontro,paradas:k==='combo'?p.paradas.map(duasLinhas):p.paradas})),extra);
  const ligaRota=()=>cenas.push({fim:ligaTrajeto(document.querySelector('.rota'))});
@@ -206,13 +206,13 @@
   topo(true);
   $('tela').innerHTML=`<div class="view">${galeria(p.fotos,p.nome)}
    <div class="cont">
-    <h1>${p.nome}</h1>
+    <h1>${p.titulo}</h1>
     <div class="preco"><b>${rs(v.preco)}</b><small>${nota(p)}</small></div>
     ${v.q?`<div class="promo-box"><b>${v.q.condicao}</b>Válida até ${new Date(v.q.ate).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</div>`:''}
     <ul class="fatos">
-     <li>${ic('rel')}${p.duracao} de passeio pelo ${p.onde.toLowerCase().replace('maragogi','Maragogi')}</li>
-     <li>${ic('gente')}Até ${p.lugares} pessoas ${p.veiculo}</li>
-     <li>${ic('cam')}Fotos inclusas em todas as paradas</li>
+     <li>${ic('rel')}${p.duracao} no Caribe brasileiro</li>
+     <li>${ic('gente')}${p.grupo}</li>
+     <li>${ic('cam')}Fotos suas em cada parada, já inclusas</li>
     </ul>
 
     <div class="bloco">${trajeto(k,'<h2>Paradas</h2>')}
@@ -271,11 +271,11 @@
   topo(true);
   $('tela').innerHTML=`<div class="view">${galeria(COMBO.fotos,COMBO.nome)}
    <div class="cont">
-    <h1>Lancha + buggy</h1>
+    <h1>Por mar e por areia</h1>
     <ul class="fatos">
-     <li>${ic('onda')}Dois passeios, no mesmo dia ou em dias diferentes</li>
+     <li>${ic('onda')}Lancha e buggy, no mesmo dia ou em dias diferentes</li>
      <li>${ic('rel')}${L.duracao} cada passeio</li>
-     <li>${ic('cam')}Fotos inclusas em todas as paradas</li>
+     <li>${ic('cam')}Fotos suas em cada parada, já inclusas</li>
     </ul>
     <div class="bloco"><h2>Quantas pessoas?</h2><p class="sub">Os dois pacotes incluem a lancha e 1 buggy.</p>
      <div class="pacotes" id="pacotes">${COMBO.pacotes.map((c,i)=>`<label class="pac"><input type="radio" name="pac" value="${i}" ${i?'':'checked'}>
