@@ -16,9 +16,9 @@
 <meta name="theme-color" content="#4AA3BD">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23E5802F' d='M0 16a16 16 0 0 1 32 0z'/%3E%3Cpath fill='%23247882' d='M0 16c4 0 4 2 8 2s4-2 8-2 4 2 8 2 4-2 8-2a16 16 0 0 1-32 0z'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/mare.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="c/l4.webp?v=4" as="image">
-<link rel="preload" href="c/l4-m.webp?v=4" as="image">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="preload" href="c/l4.webp?v=5" as="image">
+<link rel="preload" href="c/l4-m.webp?v=5" as="image">
+<link rel="stylesheet" href="estilo.css?v=5">
 <style>:root{--onda:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='8' fill='none' stroke='%2345A5AB' stroke-width='1.6'%3E%3Cpath d='M0 4c9 0 9-3 18-3s9 6 18 6 9-6 18-6 9 3 18 3'/%3E%3C/svg%3E")}</style>
 </head>
 <body>
@@ -40,9 +40,9 @@
 <footer class="rodape" id="rodape"></footer>
 <div class="barra" id="barra" hidden></div>
 
-<script src="letras.js?v=4"></script>
-<script src="cena.js?v=4"></script>
-<script src="rota.js?v=4"></script>
+<script src="letras.js?v=5"></script>
+<script src="cena.js?v=5"></script>
+<script src="rota.js?v=5"></script>
 <script>
 {
  /* ===== DADOS ===== */
@@ -62,8 +62,8 @@
    nome:'Lancha compartilhada', onde:'Litoral de Maragogi', duracao:'2h30',
    preco:150, sinal:60, porCarro:false, lugares:8, veiculo:'na lancha',
    fotos:['l1','l2','l3','l4','l5','l6'],
-   resumo:'Três paradas: piscinas naturais, Praia de Antunes e Caminho de Moisés.',
-   paradas:['Piscinas naturais','Praia de Antunes','Caminho de Moisés'],
+   resumo:'Três paradas: piscinas naturais, Caminho de Moisés e Praia de Antunes.',
+   paradas:['Piscinas naturais','Caminho de Moisés','Praia de Antunes'],
    embarque:'Praia de Barra Grande', encontro:'Rua da Marina',
    mapa:'https://maps.google.com/?q=-8.984592,-35.190475', mare:true
   },
@@ -107,7 +107,7 @@
  const status=()=>`<p class="ativo${aberto()?'':' fora'}"><b></b>${aberto()?`Atendendo agora, até as ${FECHA}h`:`Atendimento das ${ABRE}h às ${FECHA}h`}</p>`;
  // Enquadramento de cada foto na galeria (posição do assunto: x% y%).
  const FOCO={combo:'50% 64%',l1:'50% 88%',l2:'50% 62%',l3:'50% 92%',l4:'50% 100%',l5:'50% 62%',l6:'50% 90%',b1:'50% 92%',b2:'50% 39%',b3:'50% 88%',b4:'50% 84%',b5:'50% 78%',b6:'50% 80%',b7:'50% 86%'};
- const img=(f,alt,i)=>`<img src="g/${f}.webp?v=4" alt="${alt}" style="object-position:${FOCO[f]}"${i?' loading="lazy"':''}>`;
+ const img=(f,alt,i)=>`<img src="g/${f}.webp?v=5" alt="${alt}" style="object-position:${FOCO[f]}"${i?' loading="lazy"':''}>`;
  const linhaMare=(t,s,href='#mare',fora,i='onda')=>`<a class="linha-mare" href="${href}"${fora?' target="_blank" rel="noopener"':''}>${ic(i)}<span><b>${t}</b><small>${s}</small></span>${ic('dir')}</a>`;
 
  let cenas=[];
