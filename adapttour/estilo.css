@@ -214,7 +214,11 @@ h1,h2,h3,.mare{font-family:Mare,"Arial Narrow",sans-serif;font-weight:400;line-h
 .chegou .risco{clip-path:inset(-20% -2% -20% -2%);transition:clip-path .55s cubic-bezier(.6,.05,.2,1) .45s}
 
 /* rota: costa vista de cima, traço que avança com a rolagem */
-.rota{position:relative;margin:0 calc(var(--m)*-1);overflow:hidden;container-type:inline-size;background:var(--lagoa)}
+.percurso{margin:0 calc(var(--m)*-1)}
+.percurso:has(.anda)::after{content:"";display:block;height:var(--extra,0)}
+.janela{position:relative;overflow:hidden;container-type:inline-size;background:var(--lagoa)}
+.janela.anda{position:sticky;top:var(--topo-h);max-height:calc(100vh - var(--topo-h) - 76px)}
+.rota{position:relative}.anda .rota{will-change:transform}
 .rota .mapa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rota svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .rota path{fill:none;stroke:var(--c);stroke-linecap:round;stroke-linejoin:round}
@@ -222,10 +226,10 @@ h1,h2,h3,.mare{font-family:Mare,"Arial Narrow",sans-serif;font-weight:400;line-h
 .ja{stroke-width:3}
 .r-buggy .ja,.r-combo g:nth-child(2) .ja{stroke:#8A6336;stroke-opacity:.62;stroke-width:5;stroke-linecap:butt;stroke-dasharray:2.4 1.7}
 .r-combo .falta-ir,.r-combo .ja{stroke-width:2.6}.r-combo g:nth-child(2) .ja{stroke-width:4.2}
-.rota h2{position:absolute;left:var(--m);top:30px;color:var(--perola);font-size:clamp(46px,13cqw,68px)}
-.r-buggy h2{left:auto;right:var(--m);color:var(--petroleo)}
-.rota h3{position:absolute;top:22px;font-size:8.6cqw;color:var(--perola)}
-.rota .tl{left:var(--m)}.rota .tb{right:var(--m);color:var(--petroleo)}
+.janela h2{position:absolute;left:var(--m);top:30px;color:var(--petroleo);font-size:clamp(46px,13cqw,68px)}
+.curta h2{top:22px;font-size:clamp(38px,10.4cqw,60px)}
+.janela h3{position:absolute;top:22px;font-size:8.6cqw;color:var(--perola)}
+.janela .tb{left:var(--m);color:var(--petroleo)}.janela .tl{top:58%;right:var(--m)}
 .nomes{list-style:none;position:absolute;inset:0}
 .nomes li,.saida{position:absolute;left:var(--x);top:var(--y);width:0;height:0;color:var(--c)}
 .nomes span,.saida span{position:absolute;white-space:nowrap}
@@ -235,6 +239,8 @@ h1,h2,h3,.mare{font-family:Mare,"Arial Narrow",sans-serif;font-weight:400;line-h
 .rota .d span{right:calc(14px + 1.6cqw);text-align:right}
 .r-buggy .nomes .e span{left:calc(17px + 2.4cqw)}.r-buggy .nomes .d span{right:calc(17px + 2.4cqw)}
 .rota .c span{left:50%;top:auto;bottom:calc(20px + 1.2cqw);transform:translateX(-50%);text-align:center}
+.rota .k span{left:50%;top:calc(19px + 1.2cqw);transform:translateX(-50%);text-align:center}
+.saida.a span{right:-16px;top:auto;bottom:22px;transform:none;text-align:right}
 .rota .b span{right:-10px;top:calc(12px + 1.4cqw);transform:none;text-align:right}
 .saida span{font-weight:600;font-size:17px;line-height:1.25}
 .saida small{display:block;font-weight:500;font-size:15px}
@@ -245,13 +251,13 @@ h1,h2,h3,.mare{font-family:Mare,"Arial Narrow",sans-serif;font-weight:400;line-h
 .anda .on>.pino::after{animation:onda-pino .9s ease-out}
 @keyframes onda-pino{from{opacity:.9}to{opacity:0;transform:scale(2.7)}}
 .rota .ilus{height:32px;font-size:14px;padding:0 13px}
-.rota .ilus{bottom:auto;top:38px}.r-buggy .ilus{right:auto;left:var(--m)}
-.r-combo .ilus{top:auto;bottom:16px;right:auto;left:50%;transform:translateX(-50%)}
-.rota+.linha-mare{margin-top:20px}
-.bloco>h2+.rota{margin-top:24px}
-@media(min-width:860px){.rota{margin:0;border-radius:28px}.rota h2{left:36px;top:36px}.r-buggy h2{left:auto;right:36px}.rota .tl,.r-buggy .ilus{left:36px}.r-lancha .ilus{right:36px}.rota .tb{right:36px}}
+.rota .ilus{bottom:auto;top:38px}.r-buggy .ilus{top:auto;bottom:8px;right:12px}
+.r-combo .ilus{top:auto;bottom:16px;right:auto;left:var(--m)}
+.percurso+.linha-mare{margin-top:20px}
+.bloco>h2+.percurso{margin-top:24px}
+@media(min-width:860px){.percurso{margin:0}.janela{border-radius:28px}.janela h2{left:36px;top:36px}.janela .tb,.r-combo .ilus{left:36px}.janela .tl,.r-lancha .ilus,.r-buggy .ilus{right:36px}}
 .norte{position:absolute;left:var(--x);top:var(--y);width:46px;height:46px;margin:-23px;color:var(--perola);opacity:.92}
-.rota .norte svg{position:absolute;inset:0;transform:rotate(141deg)}
+.rota .norte svg{position:absolute;inset:0;transform:none}
 .norte circle{fill:rgba(18,58,68,.28);stroke:currentColor;stroke-width:1.6}
 .rota .norte path{fill:none;stroke:currentColor;stroke-width:1.6}.rota .norte path.c{fill:currentColor}
-.norte b{position:absolute;left:50%;top:50%;font:600 13px/1 Onest,sans-serif;transform:translate(-50%,-50%) translate(18px,24px)}
+.norte b{position:absolute;left:50%;top:50%;font:600 13px/1 Onest,sans-serif;transform:translate(-50%,-50%) translate(0,-32px)}
