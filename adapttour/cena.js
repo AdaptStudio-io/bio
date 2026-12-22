@@ -51,7 +51,7 @@ const Cena=(()=>{
   constructor(cv,o){this.cv=cv;this.o=o;this.i=0;this.tide=0;this.dir=0;this.rise=1;this.tx={};this.morto=false;
    cv.addEventListener('webglcontextlost',e=>{e.preventDefault();this.gl=null});
    cv.addEventListener('webglcontextrestored',()=>{this.tx={};this.liga()});
-   this.io=new IntersectionObserver(([e])=>{this.ve=e.isIntersecting;if(this.ve){this.liga();this.roda()}},{rootMargin:'20% 0px'});this.io.observe(cv);
+   this.io=new IntersectionObserver(es=>{this.ve=es[es.length-1].isIntersecting;if(this.ve){this.liga();this.roda()}},{rootMargin:'20% 0px'});this.io.observe(cv);
    this.ro=new ResizeObserver(()=>this.mede());this.ro.observe(cv)}
   async liga(){if(this.gl||this.morto)return;
    const gl=this.gl=this.cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl){this.plano();return}
@@ -67,13 +67,13 @@ const Cena=(()=>{
    if(this.o.fotos.length>1)this.pega(1)}
   /* sem WebGL: foto parada com o letreiro por cima */
   plano(){if(this.fixo)return;const o=this.o,f=o.fotos[0],L=o.letra,p=this.cv.parentElement,W=p.clientWidth,H=p.clientHeight,hz=o.linha(W,H)+(o.base?o.base(W,H):0),lw=o.largura(W,H),s=lw/L.w;this.fixo=true;
-   p.insertAdjacentHTML('afterbegin',`<img class="plano" src="c/${f.n}.webp?v=3" alt="" style="object-position:50% ${Math.round(f.hz*100)}%"><svg class="plano" viewBox="0 0 ${W} ${H}"><path fill="#FFF8EB" transform="translate(${(W-lw)/2} ${hz}) scale(${s})" d="${L.d}"/></svg>`);
+   p.insertAdjacentHTML('afterbegin',`<img class="plano" src="c/${f.n}.webp?v=4" alt="" style="object-position:50% ${Math.round(f.hz*100)}%"><svg class="plano" viewBox="0 0 ${W} ${H}"><path fill="#FFF8EB" transform="translate(${(W-lw)/2} ${hz}) scale(${s})" d="${L.d}"/></svg>`);
    p.style.setProperty('--tl',hz-L.cap*s+'px');p.style.setProperty('--al',L.cap*s+'px');p.classList.add('chegou')}
   tex(src,u){const gl=this.gl,t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+7);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
    gl.texImage2D(gl.TEXTURE_2D,0,u?gl.LUMINANCE:gl.RGB,u?gl.LUMINANCE:gl.RGB,gl.UNSIGNED_BYTE,src);
    [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));return t}
   async pega(i){const f=this.o.fotos[i];if(this.tx[f.n])return this.tx[f.n];
-   const [a,m]=await Promise.all([carrega(`c/${f.n}.webp?v=3`),carrega(`c/${f.n}-m.webp?v=3`)]);if(!this.gl||this.morto)return;
+   const [a,m]=await Promise.all([carrega(`c/${f.n}.webp?v=4`),carrega(`c/${f.n}-m.webp?v=4`)]);if(!this.gl||this.morto)return;
    return this.tx[f.n]={a:this.tex(a),m:this.tex(m,1),r:a.naturalWidth/a.naturalHeight}}
   mede(){const W=this.cv.clientWidth,H=this.cv.clientHeight;if(!W||!H||!this.gl||(W===this.W&&H===this.H))return;
    this.W=W;this.H=H;const d=this.d=Math.min(devicePixelRatio||1,this.o.dpr||3);this.cv.width=Math.round(W*d);this.cv.height=Math.round(H*d);
