@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos do festival | AdaptStudio</title>
+<meta name="claude:search" content="Galeria de fotos do festival. A pessoa digita o nome do grupo, vê as prévias com marca d'água, escolhe as fotos e envia o pedido pelo WhatsApp. Visual escuro com laranja, parecida com Fotto e Banlek.">
+<meta name="description" content="Digite seu nome, veja as prévias e escolha suas fotos.">
+<meta name="robots" content="noindex,noimageindex">
+<meta property="og:title" content="Fotos do festival | AdaptStudio">
+<meta property="og:description" content="Digite seu nome, veja as prévias e escolha suas fotos.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://use.typekit.net/lgt8cst.css">
+<style>
+:root{color-scheme:dark;--preto:#0A0A0A;--txt:#FFFEFC;--txt2:rgba(255,254,252,.72);--lar:#FF8400;--corpo:"futura-pt","Futura","Century Gothic",system-ui,sans-serif;--tit:"ainsdale","futura-pt","Futura",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--preto);color:var(--txt);font:300 18px/1.3 var(--corpo);overflow-x:clip;padding-bottom:120px;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--txt);outline-offset:3px}
+header{position:relative;text-align:center;padding:36px 20px 44px;isolation:isolate}
+header::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:linear-gradient(rgba(10,10,10,.15),rgba(10,10,10,.35)),url(topo.jpg) top/cover;-webkit-mask:linear-gradient(#000 35%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.2) 82%,transparent);mask:linear-gradient(#000 35%,rgba(0,0,0,.6) 60%,rgba(0,0,0,.2) 82%,transparent)}
+header img{width:128px;height:auto;display:block;margin:0 auto 44px}
+h1,h2{font-family:var(--tit);font-weight:700;line-height:1.02;margin:0;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(46px,13vw,80px)}
+header p{margin:12px auto 24px;max-width:30ch;font-size:19px}
+.busca{display:flex;align-items:center;max-width:560px;margin:auto;background:var(--txt);color:#0A0A0A;border-radius:999px;padding:0 8px 0 20px;height:60px}
+.busca svg{flex:none;width:22px}
+.busca input{flex:1;border:0;background:none;outline:0;height:100%;padding:0 12px;font-size:19px;font-weight:500}
+.busca:focus-within{box-shadow:0 0 0 4px var(--lar)}
+.busca input::placeholder{color:#5c5854;font-weight:300}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca button{width:44px;height:44px;font-size:26px;line-height:1}
+main{max-width:1240px;margin:auto;padding:0 12px}
+section{padding-top:28px}
+.cab{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;padding:0 4px 14px}
+h2{font-size:clamp(36px,9vw,52px)}
+.cab p{margin:0;color:var(--txt2)}
+.tags{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:none}
+.tags button{flex:none;height:44px;padding:0 18px;border-radius:999px;background:#211d19;font-size:17px}
+.tags [aria-pressed=true]{background:var(--lar);color:#0A0A0A;font-weight:500}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:8px;grid-auto-flow:dense}
+.foto{position:relative;border-radius:10px;overflow:hidden;background:#17140f;aspect-ratio:2/3}
+.foto.deitada{grid-column:1/-1;aspect-ratio:3/2}
+@media(min-width:760px){.foto.deitada{grid-column:span 2;aspect-ratio:auto}header::before{background:linear-gradient(rgba(10,10,10,.3),rgba(10,10,10,.6)),url(topo.jpg) top/cover}}
+.abrir{display:block;width:100%;height:100%;padding:0}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;left:10px;bottom:10px;font-size:15px;font-weight:500;text-shadow:0 1px 4px #000;pointer-events:none}
+.sel{position:absolute;right:6px;bottom:6px;width:46px;height:46px;border-radius:50%;background:rgba(10,10,10,.6);display:grid;place-items:center}
+.sel::before{content:"";width:24px;height:24px;border:2px solid #fff;border-radius:50%}
+.sel[aria-pressed=true]{background:var(--lar)}
+.sel[aria-pressed=true]::before{border:0;border-radius:0;height:20px;width:22px;background:#0A0A0A;clip-path:polygon(8% 52%,22% 38%,40% 57%,80% 12%,94% 25%,41% 86%)}
+.foto:has(.sel[aria-pressed=true]){box-shadow:0 0 0 3px var(--lar)}
+.vazio{text-align:center;padding:48px 16px}.vazio p{color:var(--txt2);max-width:34ch;margin:10px auto 22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--lar);color:#0A0A0A;font-weight:500;text-decoration:none;text-align:center}
+.barra{position:fixed;inset:auto 0 0;z-index:5;background:#17130f;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center}
+.barra span{font-weight:500}.barra button{min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px;color:var(--txt2)}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0A0A0A;color:var(--txt)}
+dialog[open]{display:grid;grid-template-rows:60px minmax(0,1fr) auto}
+.dtopo{display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;font-weight:500}
+.dtopo button{width:48px;height:48px;font-size:32px;line-height:1}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho div{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;height:100%}
+.trilho img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.dbase{display:flex;gap:10px;justify-content:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom))}
+.dbase>button:not(.cta){width:52px;height:52px;border-radius:50%;background:#211d19;font-size:24px}
+.dbase .cta{min-width:190px}.dbase .cta[aria-pressed=true]{background:var(--txt)}
+img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+</style>
+</head>
+<body>
+<header>
+<img src="logo.png" alt="AdaptStudio" width="480" height="181">
+<h1>Ache suas fotos do festival</h1>
+<p>Digite seu nome ou o nome de quem lidera o seu grupo.</p>
+<form class="busca" role="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="q" type="search" placeholder="Seu nome" aria-label="Buscar por nome" autocomplete="off" enterkeyhint="search">
+<button type="button" id="limpar" aria-label="Limpar busca" hidden>×</button>
+</form>
+</header>
+<main id="lista" aria-live="polite"></main>
+<div class="barra" id="barra" hidden><button id="zerar">Limpar</button><a class="cta" id="pedir" target="_blank" rel="noopener"></a></div>
+<dialog id="ver" aria-label="Foto ampliada">
+<div class="dtopo"><span id="dnum"></span><button id="fechar" aria-label="Fechar">×</button></div>
+<div class="trilho" id="trilho"></div>
+<div class="dbase"><button id="ant" aria-label="Foto anterior">‹</button><button class="cta" id="dsel"></button><button id="prox" aria-label="Próxima foto">›</button></div>
+</dialog>
+<script>
+{
+const ZAP='5581987950719',$=i=>document.getElementById(i);
+const limpo=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const zap=t=>`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+let grupos=[],filtro={},vista=[],atual=0,sel=new Set();
+try{sel=new Set(JSON.parse(localStorage.getItem('fotos-sel')||'[]'))}catch{}
+const src=(g,f,p='')=>`previas/${g.id}/${f.n}${p}.jpg`,chave=(g,f)=>g.id+'/'+f.n;
+
+// cada palavra digitada precisa aparecer no nome, nas tags ou no número da foto
+function achar(q){
+  const ps=limpo(q).split(/\s+/).filter(Boolean);
+  return grupos.map(g=>{
+    const fotos=g.fotos.filter(f=>{const t=limpo([g.nome,...f.tags,f.n].join(' '));return ps.every(p=>t.includes(p))});
+    return{g,fotos};
+  }).filter(r=>r.fotos.length);
+}
+function desenhar(){
+  const q=$('q').value,res=achar(q);$('limpar').hidden=!q;vista=[];
+  $('lista').innerHTML=res.map(({g,fotos})=>{
+    const tags=[...new Set(g.fotos.flatMap(f=>f.tags))],t=filtro[g.id];
+    const fs=t?fotos.filter(f=>f.tags.includes(t)):fotos;
+    return `<section><div class="cab"><h2>${esc(g.nome)}</h2><p>${fs.length} ${fs.length==1?'foto':'fotos'}</p></div>`+
+    (tags.length>1?`<div class="tags"><button data-g="${esc(g.id)}" data-t="" aria-pressed="${!t}">Todas</button>${tags.map(x=>`<button data-g="${esc(g.id)}" data-t="${esc(x)}" aria-pressed="${t==x}">${esc(x[0].toUpperCase()+x.slice(1))}</button>`).join('')}</div>`:'')+
+    `<div class="grade">${fs.map(f=>{const i=vista.push({g,f})-1,k=chave(g,f);
+      return `<div class="foto${f.w>f.h?' deitada':''}"><button class="abrir" data-i="${i}" aria-label="Ampliar foto ${esc(f.n)}"><img loading="lazy" src="${esc(src(g,f,f.w>f.h?'':'-p'))}" alt="Foto ${esc(f.n)} de ${esc(g.nome)}"></button><span class="num">${esc(f.n)}</span><button class="sel" data-k="${esc(k)}" aria-label="Escolher foto ${esc(f.n)}" aria-pressed="${sel.has(k)}"></button></div>`}).join('')}</div></section>`;
+  }).join('')||`<div class="vazio"><h2>Nenhuma foto com esse nome</h2><p>Tente só o primeiro nome ou o nome de quem lidera o grupo.</p><a class="cta" target="_blank" rel="noopener" href="${esc(zap('Oi! Procurei minhas fotos do festival por "'+q+'" e não encontrei.'))}">Perguntar no WhatsApp</a></div>`;
+}
+function barra(){
+  const n=sel.size;$('barra').hidden=!n;
+  try{localStorage.setItem('fotos-sel',JSON.stringify([...sel]))}catch{}
+  $('pedir').textContent=`Pedir ${n} ${n==1?'foto':'fotos'} no WhatsApp`;
+  const linhas=grupos.map(g=>[g.nome,g.fotos.filter(f=>sel.has(chave(g,f))).map(f=>f.n)]).filter(x=>x[1].length);
+  $('pedir').href=zap('Oi! Quero estas fotos do festival:\n'+linhas.map(([n,f])=>`${n}: ${f.join(', ')}`).join('\n'));
+  document.querySelectorAll('.sel').forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.k)));
+  const v=vista[atual];if(v){const s=sel.has(chave(v.g,v.f));$('dsel').textContent=s?'Escolhida':'Escolher foto';$('dsel').setAttribute('aria-pressed',s);$('dnum').textContent=`Foto ${v.f.n}`}
+}
+const troca=k=>{sel.has(k)?sel.delete(k):sel.add(k);barra()};
+const ir=(i,b='smooth')=>{if(vista[i])$('trilho').children[i].scrollIntoView({behavior:b,inline:'center',block:'nearest'})};
+function abrir(i){
+  $('trilho').innerHTML=vista.map(({g,f})=>`<div><img loading="lazy" src="${esc(src(g,f))}" width="${+f.w}" height="${+f.h}" style="width:auto;height:auto" alt="Foto ${esc(f.n)} de ${esc(g.nome)}"></div>`).join('');
+  $('ver').showModal();atual=i;ir(i,'instant');barra();
+}
+$('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i)abrir(+b.dataset.i);else if(b.dataset.k)troca(b.dataset.k);
+  else if('t' in b.dataset){filtro[b.dataset.g]=b.dataset.t;desenhar()}};
+$('trilho').onscroll=()=>{const i=Math.round($('trilho').scrollLeft/$('trilho').clientWidth);if(i!=atual){atual=i;barra()}};
+$('ant').onclick=()=>ir(atual-1);$('prox').onclick=()=>ir(atual+1);
+$('ver').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();ir(atual+d)}};
+$('dsel').onclick=()=>{const v=vista[atual];troca(chave(v.g,v.f))};
+$('fechar').onclick=()=>$('ver').close();
+$('zerar').onclick=()=>{sel.clear();barra()};
+$('q').oninput=()=>{filtro={};desenhar()};
+$('limpar').onclick=()=>{$('q').value='';filtro={};desenhar();$('q').focus()};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();$('q').blur();$('lista').scrollIntoView({behavior:'smooth'})};
+document.oncontextmenu=e=>{if(e.target.tagName=='IMG')e.preventDefault()};
+// link direto por grupo: .../fotos/#vini-do-leite
+const doLink=()=>{const g=grupos.find(g=>g.id==location.hash.slice(1));if(g){$('q').value=g.nome;desenhar()}};
+addEventListener('hashchange',doLink);
+fetch('fotos.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  grupos=d;const ok=new Set(d.flatMap(g=>g.fotos.map(f=>chave(g,f))));sel=new Set([...sel].filter(k=>ok.has(k)));
+  desenhar();doLink();barra();
+}).catch(()=>{$('lista').innerHTML='<div class="vazio"><h2>As fotos não carregaram</h2><p>Confira sua internet e recarregue a página.</p></div>'});
+}
+</script>
+</body>
+</html>
